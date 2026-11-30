@@ -21,7 +21,7 @@ window.LP_CONFIG = {
   // ---- Lead'ide saatmine ----
   // Tasuta: Google Sheets skript (vt google-sheets-skript.gs) → https://script.google.com/macros/s/.../exec
   // Alternatiiv: Formspree https://formspree.io/f/XXXXXXX või Make.com / Zapier webhook
-  formEndpoint: 'https://script.google.com/macros/s/XXXXXXX/exec',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbz2XX9m_J9BNzkW0jCxsl9yVphEYSZ3NzZ0y0ytd164Ebyk-eITUmVyPOJhYk-LkVqsOw/exec',
 
   // ---- Analüütika (laetakse alles pärast küpsiste nõusolekut) ----
   metaPixelId: '',   // nt '123456789012345'
