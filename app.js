@@ -242,8 +242,13 @@
       gclid: src.gclid||'', fbclid: src.fbclid||'', referrer: src.referrer, leht: src.leht
     };
     var btn = $('#next'); btn.disabled = true; btn.textContent = 'Saadan…';
-    fetch(C.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(lead)})
-      .then(function(r){ if(!r.ok) throw new Error(r.status) })
+    // Google Apps Script ei luba tavalist JSON-päringut teiselt domeenilt, seega saadame selle lihttekstina
+    var gas = /script\.google\.com/.test(C.formEndpoint||'');
+    var opts = gas
+      ? {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(lead)}
+      : {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(lead)};
+    fetch(C.formEndpoint, opts)
+      .then(function(r){ if(!gas && !r.ok) throw new Error(r.status) })
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#donetxt').textContent = (est.agent || 'Sinu piirkonna maakler') + ' helistab sulle ' + (C.callbackPromise ? 'tööajal ' + C.callbackPromise + ' jooksul, õhtul ja nädalavahetusel järgmisel tööpäeval,' : 'peagi') + ' ja annab täpse hinnangu koos sarnaste tehingutega.';

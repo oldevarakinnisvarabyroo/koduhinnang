@@ -18,9 +18,10 @@ window.LP_CONFIG = {
   email: 'info@koduhinnang.ee',
   dataEmail: 'andmekaitse@koduhinnang.ee', // kuhu inimesed saavad andmete kustutamist küsida
 
-  // ---- Lead'ide saatmine (POST JSON) ----
-  // Formspree: https://formspree.io/f/XXXXXXX  või Make.com / Zapier webhooki aadress
-  formEndpoint: 'https://formspree.io/f/XXXXXXX',
+  // ---- Lead'ide saatmine ----
+  // Tasuta: Google Sheets skript (vt google-sheets-skript.gs) → https://script.google.com/macros/s/.../exec
+  // Alternatiiv: Formspree https://formspree.io/f/XXXXXXX või Make.com / Zapier webhook
+  formEndpoint: 'https://script.google.com/macros/s/XXXXXXX/exec',
 
   // ---- Analüütika (laetakse alles pärast küpsiste nõusolekut) ----
   metaPixelId: '',   // nt '123456789012345'
