@@ -1,0 +1,77 @@
+/* =====================================================================
+   KODUHINNANG – SEADISTUSED
+   Muuda ainult seda faili. Kõik lehed loevad andmed siit.
+   Tühjaks jäetud plokid (ostjad, müügid, tagasiside, maakler) peidetakse
+   lehelt automaatselt – ära pane siia väljamõeldud andmeid.
+   ===================================================================== */
+window.LP_CONFIG = {
+  // ---- Bränd ----
+  brandName: 'Koduhinnang',
+  domain: 'koduhinnang.ee',
+
+  // ---- Ettevõte (andmete vastutav töötleja – peab olema õige) ----
+  companyName: 'Oldevara',
+  companyLegal: 'Oldevara OÜ',          // täpne juriidiline nimi äriregistrist
+  regCode: '[registrikood]',
+  address: '[aadress]',
+  phone: '+372 XXX XXXX',
+  email: 'info@koduhinnang.ee',
+  dataEmail: 'andmekaitse@koduhinnang.ee', // kuhu inimesed saavad andmete kustutamist küsida
+
+  // ---- Lead'ide saatmine (POST JSON) ----
+  // Formspree: https://formspree.io/f/XXXXXXX  või Make.com / Zapier webhooki aadress
+  formEndpoint: 'https://formspree.io/f/XXXXXXX',
+
+  // ---- Analüütika (laetakse alles pärast küpsiste nõusolekut) ----
+  metaPixelId: '',   // nt '123456789012345'
+  ga4Id: '',         // nt 'G-XXXXXXX'
+
+  // ---- Lubadus: tagasihelistamise aeg tööajal. Tühi '' = ei näidata ----
+  callbackPromise: '15 minuti',
+
+  // ---- Numbrid pealehe ülaosas. Ainult tõesed. ----
+  stats: [
+    { value: '100+', label: 'kodu praegu müügis' }
+    // { value: '12', label: 'maaklerit' },
+    // { value: '34 päeva', label: 'keskmine müügiaeg 2026' },
+  ],
+
+  // ---- "Miks Oldevara" tekst. Tühi '' = plokki ei näidata (kui ka tagasisidet pole) ----
+  whyUs: 'Oldevaral on praegu müügis üle 100 kodu. Näeme iga päev, mis hinnaga ja kui kiiresti sinu piirkonnas tegelikult müüakse, ja meie andmebaasis on ostjad, kes otsivad kodu juba praegu.',
+
+  // ---- Klientide tagasiside – ainult päris, kliendi loal. Tühi = ei näidata ----
+  testimonials: [
+    // { text: 'Kati müüs meie korteri 3 nädalaga ja hind oli parem, kui lootsime.', name: 'Mari', place: 'Mustamäe' },
+  ],
+
+  // ---- Hiljuti müüdud – ainult päris tehingud. Tühi = plokki ei näidata ----
+  recentSales: [
+    // { title: '2-toaline korter', place: 'Mustamäe', days: '18', note: 'müüdud küsitud hinnaga' },
+  ],
+
+  // ---- Maaklerid tulemuse juures. Piirkonna id → maakler; 'default' kõigile teistele.
+  //      name tühi = maakleri kaarti ei näidata. photo: nt 'img/kati.jpg' (ruudukujuline) ----
+  agents: {
+    'default': { name: '', title: '', photo: '' }
+    // 'tln-mustamae': { name: 'Kati Kask', title: 'Mustamäe ja Kristiine · 12 aastat', photo: 'img/kati.jpg' },
+  },
+
+  // ---- Piirkonnad ----
+  // ppm = keskmine €/m² järelturul. PRAEGU NÄIDISVÄÄRTUSED – asenda Maa-ameti hinnastatistikaga
+  //       (maaamet.ee → Kinnisvara → Hinnastatistika; võta viimase 6–12 kuu järelturu keskmine).
+  // buyers = mitu AKTIIVSET ostjat teie CRM-is seda piirkonda otsib. 0 = rida ei näidata.
+  regions: [
+    { id: 'tln-kesklinn',  name: 'Tallinn, Kesklinn',              ppm: 3400, buyers: 0 },
+    { id: 'tln-pohja',     name: 'Tallinn, Põhja-Tallinn',         ppm: 3000, buyers: 0 },
+    { id: 'tln-kristiine', name: 'Tallinn, Kristiine',             ppm: 2900, buyers: 0 },
+    { id: 'tln-haabersti', name: 'Tallinn, Haabersti',             ppm: 2600, buyers: 0 },
+    { id: 'tln-nomme',     name: 'Tallinn, Nõmme',                 ppm: 2600, buyers: 0 },
+    { id: 'tln-mustamae',  name: 'Tallinn, Mustamäe',              ppm: 2300, buyers: 0 },
+    { id: 'tln-lasna',     name: 'Tallinn, Lasnamäe',              ppm: 2000, buyers: 0 },
+    { id: 'tln-pirita',    name: 'Tallinn, Pirita',                ppm: 3000, buyers: 0 },
+    { id: 'harju',         name: 'Harjumaa (väljaspool Tallinna)', ppm: 2000, buyers: 0 },
+    { id: 'tartu',         name: 'Tartu linn',                     ppm: 2400, buyers: 0 },
+    { id: 'parnu',         name: 'Pärnu linn',                     ppm: 2000, buyers: 0 },
+    { id: 'muu',           name: 'Muu piirkond',                   ppm: 1200, buyers: 0 }
+  ]
+};

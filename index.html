@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kui palju su kodu maksab? Tasuta hinnang 60 sekundiga | Koduhinnang</title>
+<meta name="description" content="Vasta 4 küsimusele ja näe kohe oma korteri või maja esialgset hinda. Täpse hinnangu annab piirkonna maakler, tasuta ja ilma kohustuseta.">
+<meta name="theme-color" content="#1D3B8F">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koduhinnang.ee/">
+<link rel="canonical" href="https://koduhinnang.ee/">
+<meta property="og:title" content="Kui palju su kodu täna maksab?">
+<meta property="og:description" content="Tasuta kodu hinnakalkulaator. Esialgne hind kohe, täpne hinnang piirkonna maaklerilt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3B8F'/%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M16 8v9h8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body class="has-mcta">
+<header><div class="wrap">
+<a class="brand" href="./" aria-label="Koduhinnang avaleht">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1D3B8F"/><path d="M8 8h16v16H8z" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 8v9h8" fill="none" stroke="#fff" stroke-width="2"/></svg>
+<span><b class="brandname">Koduhinnang</b><small><span class="company"></span> hindamisteenus</small></span>
+</a>
+<nav><a href="#kuidas">Kuidas see töötab</a><a href="#kkk">Küsimused</a><a class="tel" href="tel:"></a></nav>
+</div></header>
+
+<main>
+<section class="wrap hero">
+<div class="hero-l">
+<p class="kicker">Tasuta hinnang, valmis umbes minutiga</p>
+<h1>Kui palju su kodu täna maksab?</h1>
+<p class="lead">Näed esialgset hinnavahemikku kohe. Seejärel võrdleb sinu piirkonna maakler seda tegelike tehingutega ja ütleb, mis hinnaga ja kui kiiresti sinu kodu müüa saab.</p>
+<ul class="checks">
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Esialgne hind põhineb Maa-ameti tehingustatistikal</span></li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Täpse hinnangu teeb maakler, kes ise sinu piirkonnas müüb</span></li>
+<li class="cbrow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Tööajal helistame tagasi <span class="cb"></span> jooksul</span></li>
+</ul>
+<div class="proof-wrap"><div class="proof stats" id="stats"></div></div>
+</div>
+
+<form class="card" id="hinda" novalidate aria-labelledby="stephead">
+<div class="plan" aria-hidden="true">
+<svg id="plansvg" viewBox="0 0 520 212" preserveAspectRatio="xMidYMid meet"></svg>
+<div class="plan-cap" id="plancap"></div>
+<div class="plan-price" id="planprice"><small>Esialgne hinnavahemik</small><strong id="price">–</strong></div>
+</div>
+
+<div class="body">
+<div id="progw">
+<div class="prog-t"><span id="stepno">Samm 1/4</span><span id="steplbl">Asukoht</span></div>
+<div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="step on" data-step="1">
+<h2 id="stephead" tabindex="-1">Kus su kodu asub?</h2>
+<div class="f"><span class="l" id="l-type">Kinnisvara tüüp</span>
+<div class="chips" data-group="type" role="group" aria-labelledby="l-type">
+<button type="button" class="chip" data-v="korter" data-f="1" aria-pressed="true">Korter</button>
+<button type="button" class="chip" data-v="eramaja" data-f="0.8" aria-pressed="false">Eramaja</button>
+<button type="button" class="chip" data-v="ridaelamu" data-f="0.85" aria-pressed="false">Rida- või paarismaja</button>
+</div></div>
+<label class="f"><span class="l">Piirkond</span><span class="in"><select name="region" id="region"></select></span></label>
+<label class="f"><span class="l">Aadress <span class="opt-l">(valikuline, aitab maakleril)</span></span><span class="in"><input name="address" autocomplete="street-address" placeholder="nt Sõpruse pst 200"></span></label>
+</div>
+
+<div class="step" data-step="2">
+<h2 tabindex="-1">Kui suur see on?</h2>
+<label class="f" id="f-area"><span class="l">Üldpind</span><span class="in has-suf"><input name="area" type="text" inputmode="decimal" value="55" aria-describedby="e-area"><span class="suf">m²</span></span><span class="ferr" id="e-area" hidden>Sisesta üldpind ruutmeetrites, näiteks 55.</span></label>
+<div class="row2">
+<div class="f"><span class="l" id="l-rooms">Tube</span><div class="stepper" data-stepper="rooms" data-min="1" data-max="8"><button type="button" aria-label="Vähem tube">−</button><output aria-labelledby="l-rooms" aria-live="polite">2</output><button type="button" aria-label="Rohkem tube">+</button></div></div>
+<div class="f"><span class="l" id="l-floor">Korrus</span><div class="stepper" data-stepper="floor" data-min="0" data-max="30"><button type="button" aria-label="Madalam korrus">−</button><output aria-labelledby="l-floor" aria-live="polite">3</output><button type="button" aria-label="Kõrgem korrus">+</button></div></div>
+</div>
+<div class="f" style="margin-bottom:0"><span class="l" id="l-era">Millal maja ehitati?</span>
+<div class="chips" data-group="era" role="group" aria-labelledby="l-era">
+<button type="button" class="chip" data-v="enne 1945" data-f="1" aria-pressed="false">Enne 1945</button>
+<button type="button" class="chip" data-v="1945–1990" data-f="0.92" aria-pressed="true">1945–1990</button>
+<button type="button" class="chip" data-v="1991–2014" data-f="1" aria-pressed="false">1991–2014</button>
+<button type="button" class="chip" data-v="2015 või hiljem" data-f="1.15" aria-pressed="false">2015 või hiljem</button>
+</div></div>
+</div>
+
+<div class="step" data-step="3">
+<h2 tabindex="-1">Mis seisukorras see on?</h2>
+<div class="opts" data-group="cond" role="group" aria-label="Seisukord">
+<button type="button" class="opt" data-v="uus" data-f="1.12" aria-pressed="false"><i class="dot"></i><span><strong>Uus või täielikult renoveeritud</strong><span>Viimase viie aasta jooksul</span></span></button>
+<button type="button" class="opt" data-v="hea" data-f="1" aria-pressed="true"><i class="dot"></i><span><strong>Hea</strong><span>Saab kohe sisse kolida, vaja vaid pisitöid</span></span></button>
+<button type="button" class="opt" data-v="rahuldav" data-f="0.92" aria-pressed="false"><i class="dot"></i><span><strong>Rahuldav</strong><span>Vajab värskendavat remonti</span></span></button>
+<button type="button" class="opt" data-v="kapitaalremont" data-f="0.8" aria-pressed="false"><i class="dot"></i><span><strong>Vajab kapitaalremonti</strong><span>Torud, elekter või aknad vajavad vahetust</span></span></button>
+</div>
+<div class="f" style="margin:22px 0 0"><span class="l" id="l-timing">Millal plaanid müüa?</span>
+<div class="chips" data-group="timing" role="group" aria-labelledby="l-timing">
+<button type="button" class="chip" data-v="0-3 kuud" aria-pressed="false">Kolme kuu jooksul</button>
+<button type="button" class="chip" data-v="3-12 kuud" aria-pressed="false">Selle aasta jooksul</button>
+<button type="button" class="chip" data-v="huvi" aria-pressed="false">Tahan lihtsalt teada</button>
+</div><span class="ferr" id="e-timing" hidden>Vali üks, nii teame, kuidas sind kõige paremini aidata.</span></div>
+</div>
+
+<div class="step" data-step="4">
+<h2 class="res-h" tabindex="-1">Saa täpne hinnang tasuta</h2>
+<p class="res-sum" id="sum"></p>
+<div class="buyers" id="buyers" hidden><b id="bcount"></b><span id="btext"></span></div>
+<div class="agent" id="agent" hidden><div class="av" id="agav"></div><div><small>Sinu piirkonna maakler</small><b id="agname"></b><span id="agtitle"></span></div></div>
+<p class="res-p">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
+<label class="f" id="f-name"><span class="l">Nimi</span><span class="in"><input name="name" autocomplete="name" aria-describedby="e-name"></span><span class="ferr" id="e-name" hidden>Sisesta oma nimi.</span></label>
+<label class="f" id="f-phone"><span class="l">Telefon</span><span class="in"><input name="phone" type="tel" autocomplete="tel" placeholder="+372 5xx xxxx" aria-describedby="e-phone"></span><span class="ferr" id="e-phone" hidden>Sisesta telefoninumber, et maakler saaks sulle helistada.</span></label>
+<label class="f"><span class="l">E-post <span class="opt-l">(valikuline)</span></span><span class="in"><input name="email" type="email" autocomplete="email"></span></label>
+<label class="hp" aria-hidden="true">Jäta tühjaks<input name="company" tabindex="-1" autocomplete="off"></label>
+<label class="consent" id="f-consent"><input type="checkbox" name="consent"><span>Nõustun, et <span class="legal"></span> maakler võtab minuga hinnangu andmiseks ühendust ja töötleb minu andmeid <a href="privaatsus.html" target="_blank">privaatsuspoliitika</a> järgi.</span></label>
+</div>
+
+<div class="step" data-step="5">
+<div class="done-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2 id="thanks" tabindex="-1">Aitäh!</h2>
+<p id="donetxt" style="color:var(--muted);margin-bottom:14px"></p>
+<p style="color:var(--muted)">Kui soovid kohe rääkida, helista <a class="tel" href="tel:"></a>.</p>
+</div>
+
+<div id="navw">
+<p class="err" id="err" role="alert"></p>
+<div class="navb"><button type="button" class="btn2" id="back" hidden>Tagasi</button><button type="submit" class="btn" id="next">Edasi</button></div>
+<p class="note">Hinnangu koostavad <span class="company"></span> maaklerid. Sinu andmeid ei müüda ega anta teistele.</p>
+</div>
+</div>
+</form>
+</section>
+
+<section class="sec tint" id="salesec" hidden><div class="wrap">
+<h2>Hiljuti müüdud</h2>
+<div class="sales" id="sales"></div>
+</div></section>
+
+<section class="sec" id="whysec" hidden><div class="wrap why">
+<div><h2 style="margin-bottom:16px">Miks <span class="company"></span>?</h2><p id="why"></p></div>
+<div class="quotes" id="quotes" hidden></div>
+</div></section>
+
+<section class="sec tint" id="kuidas"><div class="wrap">
+<h2>Kuidas see töötab</h2>
+<div class="how">
+<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Asukoht, suurus ja seisukord. Esialgse hinnavahemiku näed kohe ekraanil.</p></div>
+<div><p class="n">2</p><h3>Maakler võrdleb tehingutega</h3><p>Piirkonna maakler vaatab üle sarnased müügid ja helistab sulle täpse hinnaga.</p></div>
+<div><p class="n">3</p><h3>Sina otsustad</h3><p>Hinnang ei kohusta sind millekski. Müüd siis, kui oled valmis, või ei müü üldse.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="kkk"><div class="wrap">
+<h2>Küsimused</h2>
+<div class="faq">
+<details><summary>Kes on Koduhinnang taga?</summary><p><span class="brandname"></span> on kinnisvarabüroo <span class="company"></span> tasuta hindamisteenus. Esialgse vahemiku arvutab kalkulaator, täpse hinnangu annab meie maakler.</p></details>
+<details><summary>Kust hinnangu andmed tulevad?</summary><p>Esialgne vahemik põhineb Maa-ameti avalikul tehingustatistikal sinu piirkonnas. Täpse hinnangu annab maakler sarnaste hiljutiste müükide põhjal.</p></details>
+<details><summary>Kas see maksab midagi?</summary><p>Ei. Hinnang on tasuta ega kohusta sind maakleriteenust tellima.</p></details>
+<details><summary>Miks online-hinnang on ainult vahemik?</summary><p>Kaks sama suurt korterit samas majas võivad erineda kümneid tuhandeid eurosid remondi, korruse ja vaate tõttu. Seda näeb ainult inimene, kes kodu oma silmaga vaatab.</p></details>
+<details><summary>Kas pean kohe müüma?</summary><p>Ei. Paljud küsivad hinnangut aasta enne müüki, et teada, millega arvestada. Maakler ei käi peale.</p></details>
+<details><summary>Mida minu andmetega tehakse?</summary><p>Kasutame neid ainult hinnangu andmiseks ja sinuga ühenduse võtmiseks. Nõusoleku saad igal ajal tagasi võtta, kirjutades <a class="dmail" href="mailto:"></a>.</p></details>
+</div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<div><h2>Mõtled müümisele?</h2><p>Tea oma kodu väärtust enne, kui otsustad.</p></div>
+<a href="#hinda">Hinda oma kodu</a>
+</div></section>
+</main>
+
+<div id="mcta" class="away"><a href="#hinda">Hinda oma kodu tasuta</a></div>
+
+<footer><div class="wrap">
+<div><b class="brandname"></b> on <span class="legal"></span> teenus, registrikood <span class="reg"></span><br><span class="addr"></span></div>
+<div><a href="privaatsus.html">Privaatsuspoliitika</a> &nbsp; <a href="#" id="cookieopen">Küpsiste seaded</a><br><a class="tel" href="tel:"></a> &nbsp; <a class="mail" href="mailto:"></a></div>
+</div></footer>
+
+<div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
+<div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

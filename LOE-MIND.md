@@ -1,0 +1,37 @@
+# Koduhinnang – käivitamise juhend
+
+## Failid
+- `index.html` – pealeht koos hinnakalkulaatori ja päringuvormiga
+- `privaatsus.html` – privaatsuspoliitika (lase juristil üle vaadata)
+- `config.js` – **kõik muudetavad andmed on siin.** Teisi faile pole vaja puutuda.
+- `style.css`, `app.js` – kujundus ja loogika
+- `robots.txt`, `sitemap.xml` – otsingumootoritele (muuda domeen, kui see on teine)
+
+## 1. Päringud e-posti (10 min)
+1. Loo konto aadressil formspree.io → New form → kopeeri aadress (`https://formspree.io/f/...`).
+2. Pane see faili `config.js` välja `formEndpoint` alla.
+3. Formspree seadetes lisa maaklerite e-postid saajateks.
+
+Kui soovid päringuid Google Sheetsi, CRM-i või SMS-iga maaklerile, kasuta Formspree asemel Make.com-i või Zapieri webhooki (sama väli).
+
+## 2. Täida config.js
+- Ettevõtte andmed (juriidiline nimi, registrikood, aadress, telefon, e-post). **Kohustuslik.**
+- `regions[].ppm` – asenda näidishinnad Maa-ameti hinnastatistikaga (maaamet.ee → Kinnisvara → Hinnastatistika).
+- `regions[].buyers` – aktiivsete ostjate arv teie CRM-ist. Uuenda kord kuus.
+- `agents`, `recentSales`, `testimonials`, `stats` – **ainult päris andmed.** Tühjad plokid on lehel peidus.
+- `callbackPromise` – luba ainult sellist aega, mida maaklerid päriselt peavad.
+
+## 3. Pane leht üles (15 min, tasuta)
+1. netlify.com → Sign up → „Add new site“ → „Deploy manually“ → lohista kogu kaust sinna.
+2. Domain settings → lisa oma domeen (nt koduhinnang.ee, osta zone.ee-st või veebimajutus.ee-st).
+3. HTTPS lülitub automaatselt sisse.
+
+## 4. Reklaamid ja mõõtmine
+- Meta Pixel ID → `metaPixelId`; Google Analytics 4 ID → `ga4Id`.
+- Lead-sündmus saadetakse automaatselt (Meta: `Lead`, GA4: `generate_lead`) – kasuta seda kampaaniate optimeerimiseks.
+- Pane reklaamilinkidele UTM-id, nt `?utm_source=facebook&utm_campaign=mustamae`. Need jõuavad iga päringuga kaasa.
+- Lingiga `?piirkond=tln-mustamae` on piirkond kalkulaatoris ette valitud (kasuta piirkonnapõhistes reklaamides).
+
+## 5. Enne käivitamist proovi läbi
+- Täida kalkulaator telefonis ja arvutis lõpuni ning veendu, et päring jõudis e-posti.
+- Kontrolli, et privaatsuspoliitikas pole nurksulgudes kohti.
