@@ -25,7 +25,7 @@ window.LP_CONFIG = {
 
   // ---- Analüütika (laetakse alles pärast küpsiste nõusolekut) ----
   metaPixelId: '',   // nt '123456789012345'
-  ga4Id: '',         // nt 'G-XXXXXXX'
+  ga4Id: 'G-P30ZNDJXRF',
 
   // ---- Lubadus: tagasihelistamise aeg tööajal. Tühi '' = ei näidata ----
   callbackPromise: '1 tööpäeva',
