@@ -19,7 +19,7 @@ var EPOSTID = 'sinu@email.ee';
 
 var VEERUD = [
   'aeg', 'prioriteet', 'nimi', 'telefon', 'email', 'tyyp', 'piirkond', 'aadress',
-  'pind_m2', 'tube', 'korrus', 'ehitatud', 'seisukord', 'muugiplaan', 'hinnang',
+  'pind_m2', 'tube', 'korrus', 'ehitatud', 'seisukord', 'muugiplaan', 'lisainfo', 'hinnang',
   'maakler', 'ostjaid_piirkonnas', 'noustumus',
   'utm_source', 'utm_campaign', 'utm_content', 'gclid', 'fbclid', 'referrer', 'leht'
 ];
@@ -32,13 +32,13 @@ function doPost(e) {
     if (d.company) return ok_(); // spämmirobot
 
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(VEERUD);
-      sh.getRange(1, 1, 1, VEERUD.length).setFontWeight('bold');
-      sh.setFrozenRows(1);
-    }
+    // Päiserida: loo või lisa puuduvad veerud lõppu (vanad read jäävad paika)
+    var pais = sh.getLastRow() === 0 ? [] : sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+    VEERUD.forEach(function (k) { if (pais.indexOf(k) < 0) pais.push(k); });
+    sh.getRange(1, 1, 1, pais.length).setValues([pais]).setFontWeight('bold');
+    sh.setFrozenRows(1);
     d.aeg = Utilities.formatDate(new Date(), 'Europe/Tallinn', 'dd.MM.yyyy HH:mm');
-    sh.appendRow(VEERUD.map(function (k) { return d[k] == null ? '' : String(d[k]); }));
+    sh.appendRow(pais.map(function (k) { return d[k] == null ? '' : String(d[k]); }));
 
     var keha = [
       'Prioriteet: ' + d.prioriteet,
@@ -50,6 +50,7 @@ function doPost(e) {
       d.pind_m2 + ' m², ' + d.tube + ' tuba, ' + d.korrus + '. korrus, ehitatud ' + d.ehitatud,
       'Seisukord: ' + d.seisukord,
       'Müügiplaan: ' + d.muugiplaan,
+      'Lisainfo: ' + (d.lisainfo || '-'),
       'Esialgne hinnang: ' + d.hinnang,
       '',
       'Allikas: ' + (d.utm_source || d.referrer || 'otse') + (d.utm_campaign ? ' / ' + d.utm_campaign : ''),

@@ -92,10 +92,12 @@
 </div>
 <div class="f" style="margin:22px 0 0"><span class="l" id="l-timing">Millal plaanid müüa?</span>
 <div class="chips" data-group="timing" role="group" aria-labelledby="l-timing">
+<button type="button" class="chip" data-v="kohe" aria-pressed="false">Kohe, tahan müüki anda</button>
 <button type="button" class="chip" data-v="0-3 kuud" aria-pressed="false">Kolme kuu jooksul</button>
 <button type="button" class="chip" data-v="3-12 kuud" aria-pressed="false">Selle aasta jooksul</button>
 <button type="button" class="chip" data-v="huvi" aria-pressed="false">Tahan lihtsalt teada</button>
 </div><span class="ferr" id="e-timing" hidden>Vali üks, nii teame, kuidas sind kõige paremini aidata.</span></div>
+<label class="f" style="margin:22px 0 0"><span class="l">Mis teeb sinu kodu eriliseks? <span class="opt-l">(valikuline)</span></span><span class="in"><textarea name="notes" rows="3" maxlength="1000" placeholder="nt rõdu või terrass, parkimiskoht, elektriauto laadija, päikesepaneelid, saun, panipaik, hiljuti remonditud vannituba"></textarea></span></label>
 </div>
 
 <div class="step" data-step="4">
@@ -106,7 +108,7 @@
 <p class="res-p">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
 <label class="f" id="f-name"><span class="l">Nimi</span><span class="in"><input name="name" autocomplete="name" aria-describedby="e-name"></span><span class="ferr" id="e-name" hidden>Sisesta oma nimi.</span></label>
 <label class="f" id="f-phone"><span class="l">Telefon</span><span class="in"><input name="phone" type="tel" autocomplete="tel" placeholder="+372 5xx xxxx" aria-describedby="e-phone"></span><span class="ferr" id="e-phone" hidden>Sisesta telefoninumber, et maakler saaks sulle helistada.</span></label>
-<label class="f"><span class="l">E-post <span class="opt-l">(valikuline)</span></span><span class="in"><input name="email" type="email" autocomplete="email"></span></label>
+<label class="f" id="f-email"><span class="l">E-post</span><span class="in"><input name="email" type="email" autocomplete="email" aria-describedby="e-email"></span><span class="ferr" id="e-email" hidden>Sisesta e-posti aadress, sinna saadame täpse hinnangu.</span></label>
 <label class="hp" aria-hidden="true">Jäta tühjaks<input name="company" tabindex="-1" autocomplete="off"></label>
 <label class="consent" id="f-consent"><input type="checkbox" name="consent"><span>Nõustun, et <span class="legal">OldeVara Kinnisvarabüroo OÜ</span> maakler võtab minuga hinnangu andmiseks ühendust ja töötleb minu andmeid <a href="privaatsus.html" target="_blank">privaatsuspoliitika</a> järgi.</span></label>
 </div>

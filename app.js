@@ -114,7 +114,7 @@
   });
   form.elements.area.addEventListener('input', function(){ fieldErr('area', false); drawPlan() });
   sel.addEventListener('change', drawPlan);
-  ['name','phone'].forEach(function(n){ form.elements[n].addEventListener('input', function(){ fieldErr(n, false) }) });
+  ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('input', function(){ fieldErr(n, false) }) });
   form.elements.consent.addEventListener('change', function(){ $('#f-consent').classList.remove('bad') });
 
   // ---------- elav korteriplaan ----------
@@ -223,18 +223,19 @@
     var bad = [];
     if(!val('name')){ fieldErr('name', true); bad.push('name') }
     if(val('phone').replace(/\D/g,'').length < 7){ fieldErr('phone', true); bad.push('phone') }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))){ fieldErr('email', true); bad.push('email') }
     if(!form.elements.consent.checked){ $('#f-consent').classList.add('bad'); bad.push('consent') }
     if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi nõusolek, et maakler saaks sinuga ühendust võtta.' : ''; form.elements[bad[0]].focus(); return }
     if(val('company')) return show(5); // spämmirobot
     var timing = pick('timing').v;
-    var prio = timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
+    var prio = timing==='kohe' ? 'KOHE MÜÜKI' : timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
     var lead = {
       _subject: '[' + prio + '] Uus müüja: ' + val('name') + ', ' + est.region,
       prioriteet: prio,
       nimi: val('name'), telefon: val('phone'), email: val('email'),
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
       pind_m2: val('area'), tube: st.rooms, korrus: st.floor, ehitatud: pick('era').v,
-      seisukord: pick('cond').t, muugiplaan: pick('timing').t,
+      seisukord: pick('cond').t, muugiplaan: pick('timing').t, lisainfo: val('notes'),
       hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €',
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
