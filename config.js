@@ -28,7 +28,7 @@ window.LP_CONFIG = {
   ga4Id: '',         // nt 'G-XXXXXXX'
 
   // ---- Lubadus: tagasihelistamise aeg tööajal. Tühi '' = ei näidata ----
-  callbackPromise: '15 minuti',
+  callbackPromise: '1 tööpäeva',
 
   // ---- Numbrid pealehe ülaosas. Ainult tõesed. ----
   stats: [

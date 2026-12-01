@@ -252,7 +252,7 @@
       .then(function(r){ if(!gas && !r.ok) throw new Error(r.status) })
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
-        $('#donetxt').textContent = (est.agent || 'Sinu piirkonna maakler') + ' helistab sulle ' + (C.callbackPromise ? 'tööajal ' + C.callbackPromise + ' jooksul, õhtul ja nädalavahetusel järgmisel tööpäeval,' : 'peagi') + ' ja annab täpse hinnangu koos sarnaste tehingutega.';
+        $('#donetxt').textContent = (est.agent || 'Sinu piirkonna maakler') + ' võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ' ja annab täpse hinnangu koos sarnaste tehingutega.';
         show(5);
         track('lead');
       })
