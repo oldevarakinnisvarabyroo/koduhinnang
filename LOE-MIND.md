@@ -35,3 +35,6 @@ Kui soovid päringuid Google Sheetsi, CRM-i või SMS-iga maaklerile, kasuta Form
 ## 5. Enne käivitamist proovi läbi
 - Täida kalkulaator telefonis ja arvutis lõpuni ning veendu, et päring jõudis e-posti.
 - Kontrolli, et privaatsuspoliitikas pole nurksulgudes kohti.
+
+## NB: vahemälu
+Pärast `style.css`, `app.js` või `config.js` muutmist suurenda failides `index.html` ja `privaatsus.html` linkide lõpus olevat `?v=` numbrit, muidu näevad külastajad vana versiooni.
