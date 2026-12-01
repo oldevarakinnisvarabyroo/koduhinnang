@@ -15,8 +15,8 @@ window.LP_CONFIG = {
   regCode: '17102064',
   address: 'Kadaka tee 133, 12915 Tallinn',
   phone: '+372 660 1818',
-  email: 'karl-mikk.allas@oldevara.ee',
-  dataEmail: 'karl-mikk.allas@oldevara.ee', // kuhu inimesed saavad andmete kustutamist küsida
+  email: 'info@koduhinnang.ee',
+  dataEmail: 'info@koduhinnang.ee', // kuhu inimesed saavad andmete kustutamist küsida
 
   // ---- Lead'ide saatmine ----
   // Tasuta: Google Sheets skript (vt google-sheets-skript.gs) → https://script.google.com/macros/s/.../exec
