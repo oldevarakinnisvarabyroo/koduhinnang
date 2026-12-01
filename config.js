@@ -58,21 +58,24 @@ window.LP_CONFIG = {
   },
 
   // ---- Piirkonnad ----
-  // ppm = keskmine €/m² järelturul. PRAEGU NÄIDISVÄÄRTUSED – asenda Maa-ameti hinnastatistikaga
-  //       (maaamet.ee → Kinnisvara → Hinnastatistika; võta viimase 6–12 kuu järelturu keskmine).
+  // ppm = korteritehingute MEDIAAN €/m², Maa- ja Ruumiamet, viimased 12 kuud (11.2025–10.2026),
+  //       allikas: kinnisvarakanal.ee/hinnastatistika (uuendatud 13.11.2026). Uuenda kord kvartalis.
+  //       Tartu ja Pärnu: maakonna mediaan (linna eraldi numbrit allikas polnud).
+  //       KONTROLLI: 'harju' ja 'muu' – Maa-ameti numbrit polnud, väärtused on ajutised hinnangud,
+  //       lase maakleritel üle vaadata.
   // buyers = mitu AKTIIVSET ostjat teie CRM-is seda piirkonda otsib. 0 = rida ei näidata.
   regions: [
-    { id: 'tln-kesklinn',  name: 'Tallinn, Kesklinn',              ppm: 3400, buyers: 0 },
-    { id: 'tln-pohja',     name: 'Tallinn, Põhja-Tallinn',         ppm: 3000, buyers: 0 },
-    { id: 'tln-kristiine', name: 'Tallinn, Kristiine',             ppm: 2900, buyers: 0 },
-    { id: 'tln-haabersti', name: 'Tallinn, Haabersti',             ppm: 2600, buyers: 0 },
-    { id: 'tln-nomme',     name: 'Tallinn, Nõmme',                 ppm: 2600, buyers: 0 },
-    { id: 'tln-mustamae',  name: 'Tallinn, Mustamäe',              ppm: 2300, buyers: 0 },
-    { id: 'tln-lasna',     name: 'Tallinn, Lasnamäe',              ppm: 2000, buyers: 0 },
-    { id: 'tln-pirita',    name: 'Tallinn, Pirita',                ppm: 3000, buyers: 0 },
-    { id: 'harju',         name: 'Harjumaa (väljaspool Tallinna)', ppm: 2000, buyers: 0 },
-    { id: 'tartu',         name: 'Tartu linn',                     ppm: 2400, buyers: 0 },
-    { id: 'parnu',         name: 'Pärnu linn',                     ppm: 2000, buyers: 0 },
-    { id: 'muu',           name: 'Muu piirkond',                   ppm: 1200, buyers: 0 }
+    { id: 'tln-kesklinn',  name: 'Tallinn, Kesklinn',              ppm: 3707, buyers: 0 },
+    { id: 'tln-kristiine', name: 'Tallinn, Kristiine',             ppm: 3324, buyers: 0 },
+    { id: 'tln-pirita',    name: 'Tallinn, Pirita',                ppm: 3172, buyers: 0 },
+    { id: 'tln-pohja',     name: 'Tallinn, Põhja-Tallinn',         ppm: 3170, buyers: 0 },
+    { id: 'tln-haabersti', name: 'Tallinn, Haabersti',             ppm: 3030, buyers: 0 },
+    { id: 'tln-nomme',     name: 'Tallinn, Nõmme',                 ppm: 2745, buyers: 0 },
+    { id: 'tln-mustamae',  name: 'Tallinn, Mustamäe',              ppm: 2624, buyers: 0 },
+    { id: 'tln-lasna',     name: 'Tallinn, Lasnamäe',              ppm: 2483, buyers: 0 },
+    { id: 'harju',         name: 'Harjumaa (väljaspool Tallinna)', ppm: 2000, buyers: 0 },  // KONTROLLI
+    { id: 'tartu',         name: 'Tartu ja Tartumaa',              ppm: 2482, buyers: 0 },
+    { id: 'parnu',         name: 'Pärnu ja Pärnumaa',              ppm: 1735, buyers: 0 },
+    { id: 'muu',           name: 'Muu piirkond',                   ppm: 1200, buyers: 0 }   // KONTROLLI
   ]
 };
