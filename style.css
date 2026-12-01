@@ -148,6 +148,39 @@ h1{font-size:clamp(40px,5.4vw,68px);font-weight:700;line-height:1.0;letter-spaci
 .end a{display:inline-flex;align-items:center;height:58px;padding:0 30px;background:#fff;color:var(--blue);border-radius:var(--r-md);font-weight:600;font-size:17px;text-decoration:none}
 .end a:hover{background:var(--mark);color:var(--ink)}
 
+/* ---------- usaldusriba ---------- */
+.hero-r{min-width:0}
+.trust{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;font-size:14px;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{flex:none}
+
+/* ---------- näidisraport ---------- */
+.rep-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:64px;align-items:center}
+.rep-l h2{margin-bottom:16px}
+.rep-lead{font-size:18.5px;color:var(--muted);max-width:32em;margin-bottom:28px}
+.rep-list{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:18px}
+.rep-list li{padding-left:18px;border-left:3px solid var(--mark)}
+.rep-list b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;margin-bottom:2px}
+.rep-list span{color:var(--muted)}
+.rep-cta{display:inline-flex;align-items:center;height:54px;padding:0 26px;background:var(--blue);color:#fff;border-radius:var(--r-md);font-weight:600;text-decoration:none}
+.rep-cta:hover{background:var(--blue-d);color:#fff}
+.rep{margin:0;background:#fff;border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:0 2px 4px rgba(18,26,38,.04),0 24px 48px -16px rgba(29,59,143,.18);overflow:hidden;transform:rotate(-1deg)}
+.rep-top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--blue);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px}
+.rep-tag{font-family:'Public Sans',sans-serif;font-size:12.5px;font-weight:600;background:var(--mark);color:var(--ink);padding:3px 10px;border-radius:var(--r-sm)}
+.rep-body{padding:22px}
+.rep-obj{font-weight:600;margin-bottom:16px;line-height:1.4}.rep-obj small{font-weight:400;color:var(--muted);font-size:14px}
+.rep-price{padding:16px;background:var(--paper);border-radius:var(--r-md);margin-bottom:18px}
+.rep-price small{display:block;font-size:13.5px;color:var(--muted)}
+.rep-price strong{display:inline-block;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;letter-spacing:-.02em;line-height:1.15;margin:2px 0;background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 3px}
+.rep-h{font-size:14px;font-weight:600;margin-bottom:6px}
+.rep-t{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:16px}
+.rep-t th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.rep-t td{padding:8px 0;border-bottom:1px solid var(--hair)}
+.rep-t th:nth-child(n+2),.rep-t td:nth-child(n+2){text-align:right}
+.rep-note{font-size:14px;color:var(--muted);line-height:1.5;padding:12px 14px;border-left:3px solid var(--blue);background:#F7F9FD}
+.rep figcaption{font-size:12.5px;color:var(--muted);padding:10px 22px 14px;border-top:1px solid var(--hair)}
+@media (max-width:900px){.rep-wrap{grid-template-columns:1fr;gap:40px}.rep{transform:none}}
+
 /* ---------- jalus, küpsised ---------- */
 footer{background:var(--ink);color:#C3CAD6;padding:40px 0;font-size:14.5px;line-height:1.7}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
