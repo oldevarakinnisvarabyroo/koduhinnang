@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kui palju su kodu maksab? Tasuta hinnang 60 sekundiga | Koduhinnang</title>
-<meta name="description" content="Vasta 4 küsimusele ja näe kohe oma korteri või maja esialgset hinda. Täpse hinnangu annab piirkonna maakler, tasuta ja ilma kohustuseta.">
+<meta name="description" content="Vasta 4 küsimusele ja näe kohe oma korteri, maja või krundi esialgset hinda. Täpse hinnangu annab piirkonna maakler, tasuta ja ilma kohustuseta.">
 <meta name="theme-color" content="#1D3B8F">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://koduhinnang.ee/">
@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612021215">
-<script src="config.js?v=202612021215"></script>
+<link rel="stylesheet" href="style.css?v=202612021135">
+<script src="config.js?v=202612021135"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -62,6 +62,7 @@
 <button type="button" class="chip" data-v="korter" data-f="1" aria-pressed="true">Korter</button>
 <button type="button" class="chip" data-v="eramaja" data-f="0.8" aria-pressed="false">Eramaja</button>
 <button type="button" class="chip" data-v="ridaelamu" data-f="0.85" aria-pressed="false">Rida- või paarismaja</button>
+<button type="button" class="chip" data-v="krunt" data-f="1" aria-pressed="false">Elamukrunt</button>
 </div></div>
 <div class="f" id="f-address"><label class="l" for="addr">Aadress</label>
 <div class="in ac"><input id="addr" name="address" type="text" autocomplete="off" spellcheck="false" placeholder="Alusta kirjutamist, nt Sõpruse pst 200" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl" aria-describedby="addrhint e-address">
@@ -74,7 +75,8 @@
 
 <div class="step" data-step="2">
 <h2 tabindex="-1">Kui suur see on?</h2>
-<label class="f" id="f-area"><span class="l">Üldpind</span><span class="in has-suf"><input name="area" type="text" inputmode="decimal" value="55" aria-describedby="e-area"><span class="suf">m²</span></span><span class="ferr" id="e-area" hidden>Sisesta üldpind ruutmeetrites, näiteks 55.</span></label>
+<label class="f" id="f-area"><span class="l" id="l-area">Üldpind</span><span class="in has-suf"><input name="area" type="text" inputmode="decimal" value="55" aria-describedby="e-area"><span class="suf">m²</span></span><span class="ferr" id="e-area" hidden>Sisesta üldpind ruutmeetrites, näiteks 55.</span></label>
+<div class="notland">
 <div class="row2">
 <div class="f"><span class="l" id="l-rooms">Tube</span><div class="stepper" data-stepper="rooms" data-min="1" data-max="8"><button type="button" aria-label="Vähem tube">−</button><output aria-labelledby="l-rooms" aria-live="polite">2</output><button type="button" aria-label="Rohkem tube">+</button></div></div>
 <div class="f"><span class="l" id="l-floor">Korrus</span><div class="stepper" data-stepper="floor" data-min="0" data-max="30"><button type="button" aria-label="Madalam korrus">−</button><output aria-labelledby="l-floor" aria-live="polite">3</output><button type="button" aria-label="Kõrgem korrus">+</button></div></div>
@@ -87,10 +89,18 @@
 <button type="button" class="chip" data-v="2015 või hiljem" data-f="1.35" aria-pressed="false">2015 või hiljem</button>
 </div></div>
 </div>
+</div>
 
 <div class="step" data-step="3">
-<h2 tabindex="-1">Mis seisukorras see on?</h2>
-<div class="opts" data-group="cond" role="group" aria-label="Seisukord">
+<h2 tabindex="-1" id="h-cond">Mis seisukorras see on?</h2>
+<div class="f landonly" hidden style="margin-bottom:0"><span class="l" id="l-dp">Kas krundil on detailplaneering?</span>
+<div class="chips" data-group="dp" role="group" aria-labelledby="l-dp">
+<button type="button" class="chip" data-v="on" aria-pressed="true">Jah, on olemas</button>
+<button type="button" class="chip" data-v="menetluses" aria-pressed="false">Menetluses</button>
+<button type="button" class="chip" data-v="pole" aria-pressed="false">Ei ole</button>
+<button type="button" class="chip" data-v="ei tea" aria-pressed="false">Ei tea</button>
+</div></div>
+<div class="opts notland" data-group="cond" role="group" aria-label="Seisukord">
 <button type="button" class="opt" data-v="uus" data-f="1.12" aria-pressed="false"><i class="dot"></i><span><strong>Uus või täielikult renoveeritud</strong><span>Viimase viie aasta jooksul</span></span></button>
 <button type="button" class="opt" data-v="hea" data-f="1" aria-pressed="true"><i class="dot"></i><span><strong>Hea</strong><span>Saab kohe sisse kolida, vaja vaid pisitöid</span></span></button>
 <button type="button" class="opt" data-v="rahuldav" data-f="0.92" aria-pressed="false"><i class="dot"></i><span><strong>Rahuldav</strong><span>Vajab värskendavat remonti</span></span></button>
@@ -219,6 +229,6 @@
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612021215"></script>
+<script src="app.js?v=202612021135"></script>
 </body>
 </html>

@@ -96,6 +96,23 @@
     if(!house) house = flat * 0.8;
     return type==='korter' ? flat : type==='eramaja' ? house : (flat + house) / 2;
   }
+  function landPpm(a){
+    var L = C.land || {}, v = 0;
+    chain(a).some(function(x){ var d = L[x.c]; if(d && d[0] && d[1] >= 10){ v = d[0]; return true } });
+    return v || 5;
+  }
+  function isLand(){ var t = pick('type'); return !!t && t.v === 'krunt' }
+  function typeUI(){
+    var land = isLand();
+    $$('.notland').forEach(function(e){ e.hidden = land });
+    $$('.landonly').forEach(function(e){ e.hidden = !land });
+    $('#l-area').textContent = land ? 'Krundi pind' : 'Üldpind';
+    $('#e-area').textContent = land ? 'Sisesta krundi pind ruutmeetrites, näiteks 1500.' : 'Sisesta üldpind ruutmeetrites, näiteks 55.';
+    $('#h-cond').textContent = land ? 'Krundi andmed' : 'Mis seisukorras see on?';
+    var f = form.elements.area, v = area();
+    if(land && v < 200) f.value = '1500';
+    if(!land && v > 1000) f.value = '55';
+  }
   var sel = $('#region');
   (function(){
     var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Vali piirkond'; sel.appendChild(ph);
@@ -213,6 +230,7 @@
       var b = e.target.closest('button'); if(!b) return;
       $$('button', g).forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false') });
       if(g.dataset.group==='timing') fieldErr('timing', false);
+      if(g.dataset.group==='type'){ typeUI(); fieldErr('area', false) }
       drawPlan();
     });
   });
@@ -233,6 +251,7 @@
   // ---------- elav korteriplaan ----------
   function drawPlan(){
     var svg = $('#plansvg'); if(!svg) return;
+    if(isLand()) return drawLand(svg);
     var a = Math.max(15, Math.min(area() || 55, 400));
     var n = Math.max(1, Math.min(st.rooms, 6));
     var W = Math.max(230, Math.min(460, Math.sqrt(a) * 44));
@@ -270,15 +289,32 @@
     $('#plancap').textContent = (t ? t.t : 'Korter') + ', ' + (area() ? val('area') + ' m²' : '… m²') + ', ' + st.rooms + (st.rooms===1 ? ' tuba' : ' tuba');
   }
 
+  function drawLand(svg){
+    var B = '#1D3B8F', a = Math.max(300, Math.min(area() || 1500, 20000));
+    var W = Math.max(240, Math.min(440, Math.sqrt(a) * 9)), H = Math.max(120, Math.min(176, W * 0.5));
+    var x0 = (520 - W)/2, y0 = (212 - H)/2 - 4, o = [];
+    o.push('<path d="M'+x0+' '+(y0+H)+' L'+(x0+W*0.08)+' '+y0+' L'+(x0+W)+' '+(y0+H*0.08)+' L'+(x0+W*0.94)+' '+(y0+H)+' Z" fill="rgba(29,59,143,.04)" stroke="'+B+'" stroke-width="3" stroke-dasharray="10 6" stroke-linejoin="round"/>');
+    var bw = W*0.34, bh = H*0.36, bx = x0 + W*0.33, by = y0 + H*0.32;
+    o.push('<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="none" stroke="'+B+'" stroke-width="1.6" stroke-dasharray="3 4"/>');
+    o.push('<text x="'+(bx+bw/2)+'" y="'+(by+bh/2+4)+'" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" fill="#4A5568">ehitusala</text>');
+    [[x0,y0+H],[x0+W*0.08,y0],[x0+W,y0+H*0.08],[x0+W*0.94,y0+H]].forEach(function(p){ o.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#fff" stroke="'+B+'" stroke-width="2"/>') });
+    svg.innerHTML = o.join('');
+    $('#plancap').textContent = 'Elamukrunt, ' + (area() ? val('area') + ' m²' : '… m²');
+  }
+
   function calc(){
     var a = AR[sel.dataset.exact] || AR[sel.value] || AR['0037'];
     var regName = areaName(a);
-    var raw = area() * ppm(a, pick('type').v) * pick('era').f * pick('cond').f;
+    var land = isLand();
+    var raw = land ? area() * landPpm(a) : area() * ppm(a, pick('type').v) * pick('era').f * pick('cond').f;
     var r = function(n){return Math.round(n/1000)*1000};
+    var sp = land ? 0.2 : 0.08;
     var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
     var Ag = C.agents || {}, ag = Ag[a.c] || Ag[a.p] || Ag[a.mk] || Ag['default'] || {};
-    est = {low:r(raw*0.92), high:r(raw*1.08), region:regName, buyers:nb, agent:ag.name||''};
-    $('#sum').textContent = pick('type').t + ', ' + (val('address') || regName) + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
+    est = {low:r(raw*(1-sp)), high:r(raw*(1+sp)), region:regName, buyers:nb, agent:ag.name||''};
+    $('#sum').textContent = land
+      ? 'Elamukrunt, ' + (val('address') || regName) + ', ' + val('area') + ' m², detailplaneering: ' + pick('dp').t.toLowerCase()
+      : pick('type').t + ', ' + (val('address') || regName) + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
     var b = $('#buyers');
     b.hidden = !(nb > 0);
     if(nb > 0){ $('#bcount').textContent = nb; $('#btext').textContent = 'aktiivset ostjat otsib meie andmebaasis praegu kodu piirkonnas ' + regName + '.' }
@@ -333,7 +369,7 @@
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(step===1 && !sel.value){ fieldErr('address', true); showRegion(true); addr.focus(); return }
-    if(step===2 && !(area() >= 10 && area() <= 2000)){ fieldErr('area', true); form.elements.area.focus(); return }
+    if(step===2 && !(isLand() ? (area() >= 100 && area() <= 200000) : (area() >= 10 && area() <= 2000))){ fieldErr('area', true); form.elements.area.focus(); return }
     if(step===3 && !pick('timing')){ fieldErr('timing', true); return }
     if(step<4) return show(step+1);
     var bad = [];
@@ -350,8 +386,8 @@
       prioriteet: prio,
       nimi: val('name'), telefon: val('phone'), email: val('email'),
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
-      pind_m2: val('area'), tube: st.rooms, korrus: st.floor, ehitatud: pick('era').v,
-      seisukord: pick('cond').t, muugiplaan: pick('timing').t, lisainfo: val('notes'),
+      pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
+      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: val('notes'),
       hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €',
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
