@@ -24,6 +24,11 @@
 // Kuhu e-kiri saadetakse. Mitu aadressi komaga: 'mari@oldevara.ee,jaan@oldevara.ee'
 var EPOSTID = 'sinu@email.ee';
 
+// Kinnituskiri päringu saatjale. NB: saatjana näeb klient selle Google'i konto aadressi,
+// mille all skript töötab (vastused lähevad VASTA_AADRESS-ile). false = ei saadeta.
+var KINNITUSKIRI = false;
+var VASTA_AADRESS = 'info@koduhinnang.ee';
+
 var VEERUD = [
   'aeg', 'prioriteet', 'nimi', 'telefon', 'email', 'tyyp', 'piirkond', 'aadress',
   'pind_m2', 'tube', 'korrus', 'ehitatud', 'seisukord', 'muugiplaan', 'lisainfo', 'hinnang',
@@ -67,6 +72,21 @@ function doPost(e) {
     try { pd = pipedrive_(d, keha); } catch (err) { pd = 'Pipedrive viga: ' + err; }
     if (pd) keha += '\n' + pd;
     MailApp.sendEmail(EPOSTID, d._subject || 'Uus päring koduhinnang.ee-st', keha);
+    if (KINNITUSKIRI && d.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.email))) {
+      try {
+        MailApp.sendEmail({
+          to: String(d.email), replyTo: VASTA_AADRESS, name: 'Koduhinnang',
+          subject: 'Saime sinu päringu kätte',
+          body: 'Tere' + (d.nimi ? ', ' + d.nimi : '') + '!\n\n' +
+            'Aitäh, sinu päring jõudis meieni.\n\n' +
+            'Kinnisvara: ' + [d.tyyp, d.aadress || d.piirkond].filter(String).join(', ') + '\n' +
+            'Esialgne hinnavahemik: ' + String(d.hinnang || '').replace(/ \(.*\)$/, '') + '\n\n' +
+            'Piirkonna maakler võtab sinuga ühendust 1 tööpäeva jooksul, vaatab üle sarnased tehingud ja annab täpse hinnangu. See on tasuta ega kohusta sind millekski.\n\n' +
+            'Kui soovid kohe rääkida, helista +372 660 1818 või vasta sellele kirjale.\n\n' +
+            'Koduhinnang – OldeVara Kinnisvarabüroo hindamisteenus\nhttps://koduhinnang.ee'
+        });
+      } catch (err) {}
+    }
     return ok_();
   } finally {
     lock.releaseLock();

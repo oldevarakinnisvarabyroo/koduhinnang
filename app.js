@@ -318,6 +318,25 @@
     $('#plancap').textContent = 'Elamukrunt, ' + (area() ? val('area') + ' m²' : '… m²');
   }
 
+  function confInfo(a, as, type){
+    var n = 0, where = '', L = C.land || {};
+    var pickArea = function(test){ var r = null; chain(a).some(function(x){ if(test(x)){ r = x; return true } }); return r };
+    if(type === 'krunt'){
+      if(as && as[4]){ n = as[4][1]; where = as[0] }
+      else { var x = pickArea(function(x){ var d = L[x.c]; return d && d[1] >= 10 }); if(x){ n = L[x.c][1]; where = areaName(x) } }
+    } else if(type === 'korter'){
+      if(as && as[2]){ n = as[2][1]; where = as[0] }
+      else { var y = pickArea(function(x){ return x.f && x.k >= 15 }); if(y){ n = y.k; where = areaName(y) } }
+    } else {
+      if(as && as[3]){ n = as[3][1]; where = as[0] }
+    }
+    var lvl = n >= 50 ? 'hi' : n >= 15 ? 'mid' : 'lo';
+    var lbl = lvl === 'hi' ? 'Hea täpsus' : lvl === 'mid' ? 'Keskmine täpsus' : 'Andmeid vähe';
+    var text = n ? lbl + ': põhineb ' + n + ' tehingul (' + where + ', viimased 12 kuud).'
+                 : 'Põhineb piirkonna ' + (type === 'krunt' ? 'kruntide' : 'eramute') + ' tehingutel (Maa-amet, viimased 12 kuud).';
+    if(lvl === 'lo') text += ' Siin on maakleri hinnang eriti oluline.';
+    return { lvl: n ? lvl : 'mid', text: text };
+  }
   function eraIdx(){ var b = $('[data-group="era"] [aria-pressed="true"]'); return b ? $$('[data-group="era"] button').indexOf(b) : 1 }
   function eraF(a){
     var E = C.eraFactors, i = eraIdx(), t = pick('type').v;
@@ -348,6 +367,14 @@
     $('#sum').textContent = land
       ? 'Elamukrunt, ' + (val('address') || regName) + ', ' + val('area') + ' m², detailplaneering: ' + pick('dp').t.toLowerCase()
       : pick('type').t + ', ' + (val('address') || regName) + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
+    // usaldusaste: mitu tehingut hinnangu taga on
+    var ci = confInfo(a, as, land ? 'krunt' : pick('type').v), cf = $('#conf');
+    if(cf){
+      cf.hidden = false;
+      cf.className = 'conf ' + ci.lvl;
+      $('#conftext').textContent = ci.text;
+    }
+    est.conf = ci.text;
     var b = $('#buyers');
     b.hidden = !(nb > 0);
     if(nb > 0){ $('#bcount').textContent = nb; $('#btext').textContent = 'aktiivset ostjat otsib meie andmebaasis praegu kodu piirkonnas ' + regName + '.' }
@@ -421,7 +448,7 @@
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
       pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
       seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: val('notes'),
-      hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €',
+      hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €' + (est.conf ? ' (' + est.conf + ')' : ''),
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
       utm_source: src.utm_source||'', utm_campaign: src.utm_campaign||'', utm_content: src.utm_content||'',

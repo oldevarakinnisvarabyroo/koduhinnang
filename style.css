@@ -233,3 +233,9 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .linkbtn:hover{color:var(--blue-d)}
 .linkbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
 #f-address.bad .in input{border-color:var(--err)}
+
+/* ---- hinnangu usaldusaste ---- */
+.conf{display:flex;gap:8px;align-items:flex-start;margin:6px 0 14px;font-size:14px;color:var(--muted);line-height:1.45}
+.conf-dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:#C9A227}
+.conf.hi .conf-dot{background:var(--ok)}
+.conf.lo .conf-dot{background:var(--err)}

@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612021215b">
-<script src="config.js?v=202612021215b"></script>
+<link rel="stylesheet" href="style.css?v=202612021240">
+<script src="config.js?v=202612021240"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -57,13 +57,6 @@
 
 <div class="step on" data-step="1">
 <h2 id="stephead" tabindex="-1">Kus su kodu asub?</h2>
-<div class="f"><span class="l" id="l-type">Kinnisvara tüüp</span>
-<div class="chips" data-group="type" role="group" aria-labelledby="l-type">
-<button type="button" class="chip" data-v="korter" data-f="1" aria-pressed="true">Korter</button>
-<button type="button" class="chip" data-v="eramaja" data-f="0.8" aria-pressed="false">Eramaja</button>
-<button type="button" class="chip" data-v="ridaelamu" data-f="0.85" aria-pressed="false">Rida- või paarismaja</button>
-<button type="button" class="chip" data-v="krunt" data-f="1" aria-pressed="false">Elamukrunt</button>
-</div></div>
 <div class="f" id="f-address"><label class="l" for="addr">Aadress</label>
 <div class="in ac"><input id="addr" name="address" type="text" autocomplete="off" spellcheck="false" placeholder="Alusta kirjutamist, nt Sõpruse pst 200" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl" aria-describedby="addrhint e-address">
 <ul class="acl" id="acl" role="listbox" aria-label="Leitud aadressid" hidden></ul></div>
@@ -71,6 +64,13 @@
 <span class="ferr" id="e-address" hidden>Vali aadress nimekirjast või vali piirkond allpool.</span>
 <button type="button" class="linkbtn" id="regtoggle" aria-expanded="false" aria-controls="regwrap">Ei taha aadressi sisestada? Vali piirkond</button></div>
 <label class="f" id="regwrap" hidden><span class="l">Piirkond</span><span class="in"><select name="region" id="region"></select></span></label>
+<div class="f" style="margin-bottom:0"><span class="l" id="l-type">Kinnisvara tüüp</span>
+<div class="chips" data-group="type" role="group" aria-labelledby="l-type">
+<button type="button" class="chip" data-v="korter" data-f="1" aria-pressed="true">Korter</button>
+<button type="button" class="chip" data-v="eramaja" data-f="0.8" aria-pressed="false">Eramaja</button>
+<button type="button" class="chip" data-v="ridaelamu" data-f="0.85" aria-pressed="false">Rida- või paarismaja</button>
+<button type="button" class="chip" data-v="krunt" data-f="1" aria-pressed="false">Elamukrunt</button>
+</div></div>
 </div>
 
 <div class="step" data-step="2">
@@ -119,6 +119,7 @@
 <div class="step" data-step="4">
 <h2 class="res-h" tabindex="-1">Saa täpne hinnang tasuta</h2>
 <p class="res-sum" id="sum"></p>
+<p class="conf" id="conf" hidden><span class="conf-dot" aria-hidden="true"></span><span id="conftext"></span></p>
 <div class="buyers" id="buyers" hidden><b id="bcount"></b><span id="btext"></span></div>
 <div class="agent" id="agent" hidden><div class="av" id="agav"></div><div><small>Sinu piirkonna maakler</small><b id="agname"></b><span id="agtitle"></span></div></div>
 <p class="res-p">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
@@ -207,6 +208,7 @@
 <details><summary>Kes on Koduhinnang taga?</summary><p><span class="brandname">Koduhinnang</span> on kinnisvarabüroo <span class="company">OldeVara</span> tasuta hindamisteenus. Esialgse vahemiku arvutab kalkulaator, täpse hinnangu annab meie maakler.</p></details>
 <details><summary>Kust hinnangu andmed tulevad?</summary><p>Esialgne vahemik põhineb Maa-ameti avalikul tehingustatistikal sinu piirkonnas. Täpse hinnangu annab maakler sarnaste hiljutiste müükide põhjal.</p></details>
 <details><summary>Kas see maksab midagi?</summary><p>Ei. Hinnang on tasuta ega kohusta sind maakleriteenust tellima.</p></details>
+<details><summary>Kui täpne see hinnang on?</summary><p>Kalkulaator kasutab Maa- ja Ruumiameti viimase 12 kuu päris tehinguid sinu külas, linnas või asumis ning arvestab pinda, ehitusaastat ja seisukorda. Tulemuse juures näed, mitu tehingut hinnangu taga on. Mida rohkem tehinguid, seda täpsem hinnang. Kalkulaator ei näe sinu kodu remonti, planeeringut, vaadet ega krundi eripärasid. Need võivad hinda muuta kümneid tuhandeid eurosid, seepärast annab täpse hinnangu maakler.</p></details>
 <details><summary>Miks online-hinnang on ainult vahemik?</summary><p>Kaks sama suurt korterit samas majas võivad erineda kümneid tuhandeid eurosid remondi, korruse ja vaate tõttu. Seda näeb ainult inimene, kes kodu oma silmaga vaatab.</p></details>
 <details><summary>Kas pean kohe müüma?</summary><p>Ei. Paljud küsivad hinnangut aasta enne müüki, et teada, millega arvestada. Maakler ei käi peale.</p></details>
 <details><summary>Mida minu andmetega tehakse?</summary><p>Kasutame neid ainult hinnangu andmiseks ja sinuga ühenduse võtmiseks. Nõusoleku saad igal ajal tagasi võtta, kirjutades <a class="dmail" href="mailto:info@koduhinnang.ee">info@koduhinnang.ee</a>.</p></details>
@@ -229,6 +231,6 @@
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612021215b"></script>
+<script src="app.js?v=202612021240"></script>
 </body>
 </html>
