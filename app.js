@@ -73,7 +73,7 @@
   var tm = C.testimonials||[];
   tm.forEach(function(t){
     var f = document.createElement('figure'); f.innerHTML = '<blockquote></blockquote><figcaption></figcaption>';
-    $('blockquote',f).textContent = '„' + t.text + '“'; $('figcaption',f).textContent = t.name + (t.place ? ', ' + t.place : '');
+    $('blockquote',f).textContent = '„' + t.text + '“'; $('figcaption',f).textContent = [t.name, t.place].filter(Boolean).join(', ');
     $('#quotes').appendChild(f);
   });
   $('#quotes').hidden = !tm.length;

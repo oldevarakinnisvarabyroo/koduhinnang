@@ -44,19 +44,21 @@ window.LP_CONFIG = {
   // ---- Klientide tagasiside – ainult päris, kliendi loal. Tühi = ei näidata ----
   // Allikas: oldevara.ee "Klientide tagasiside" (OldeVara päris kliendid, avaldatud OldeVara kodulehel)
   testimonials: [
-    { text: 'Üritasin ka ise oma korterit alguses müüa, kuid asi hakkas „jooksma“, kui minuga võttis ühendust maakler Gert-Erik Linikoja… Kuuga oli minu jaoks väga heade tingimustega kindel ostja olemas!', name: 'Kätlin K.', place: 'endine Taludevahe tänava omanik' },
-    { text: 'Sandriga koostöö oli väga hea, ostja leidsime vaid paari nädalaga. Kogu kommunikatsioon oli kiire ja vahetu.', name: 'Taavi S.', place: 'Iltre tn 11 omanik' },
-    { text: 'Olen väga rahul Andreas Saaremi tehtud tööga. Hoiab sind kursis asjade käiguga ja teeb kõik võimaliku kiireks tehinguks.', name: 'Karin Suviste', place: 'endine Sõpruse puiestee korteriomanik' }
+    { text: 'Üritasin ka ise oma korterit alguses müüa, kuid asi hakkas „jooksma“, kui minuga võttis ühendust maakler Gert-Erik Linikoja… Kuuga oli minu jaoks väga heade tingimustega kindel ostja olemas!', place: 'endine Taludevahe tänava omanik' },
+    { text: 'Sandriga koostöö oli väga hea, ostja leidsime vaid paari nädalaga. Kogu kommunikatsioon oli kiire ja vahetu.', place: 'Iltre tänava kodu omanik' },
+    { text: 'Olen väga rahul Andreas Saaremi tehtud tööga. Hoiab sind kursis asjade käiguga ja teeb kõik võimaliku kiireks tehinguks.', place: 'endine Sõpruse puiestee korteriomanik' }
   ],
-  testimonialsSource: 'https://oldevara.ee/',
 
   // ---- Meie maaklerid (oldevara.ee/kinnisvaramaaklerid). Tühi = plokki ei näidata ----
   team: [
     { name: 'Andreas Saarem', title: 'Vanemmaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Andreas-Saarem-1-800x800.jpg' },
     { name: 'Gert-Erik Linikoja', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Gert-Erik-Linikoja-1-800x800.jpg' },
     { name: 'Siim Hummal', title: 'Müügijuht', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Siim-Hummal-1-800x800.jpg' },
-    { name: 'Karl-Mikk Allas', title: 'Kinnisvaramaakler, Raplamaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Karl-Mikk-Allas-1-800x800.jpg' },
-    { name: 'Sander Kõiva', title: 'Kinnisvaramaakler, Pärnumaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Sander-Koiva-1-800x800.jpg' }
+    { name: 'Karl-Mikk Allas', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Karl-Mikk-Allas-1-800x800.jpg' },
+    { name: 'Sander Kõiva', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Sander-Koiva-1-800x800.jpg' },
+    { name: 'Olga Nirk', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/10/OldeVara-Kinnisvaraburoo-Kodulehekulg-Olga-Nirk-1-1000x1000-1-800x800.jpg' },
+    { name: 'Marili Karu', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Marili-Karu-1-800x800.jpg' },
+    { name: 'Robert Loit', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2010/04/OldeVara-Kinnisvaraburoo-_-Kodulehekulg-_-Profiilifoto-Robert_Loit-800x800.jpg' }
   ],
   teamLink: 'https://oldevara.ee/kinnisvaramaaklerid/',
 
@@ -73,9 +75,7 @@ window.LP_CONFIG = {
   },
 
   agents: {
-    'default': { name: '', title: '', photo: '' },
-    '0071': { name: 'Karl-Mikk Allas', title: 'Kinnisvaramaakler, Raplamaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Karl-Mikk-Allas-1-800x800.jpg' },
-    '0068': { name: 'Sander Kõiva', title: 'Kinnisvaramaakler, Pärnumaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Sander-Koiva-1-800x800.jpg' }
+    'default': { name: '', title: '', photo: '' }
     // '0482': { name: 'Kati Kask', title: 'Mustamäe ja Kristiine · 12 aastat', photo: 'img/kati.jpg' },
   },
 
