@@ -42,9 +42,23 @@ window.LP_CONFIG = {
   whyUs: 'Oldevaral on praegu müügis üle 100 kodu. Näeme iga päev, mis hinnaga ja kui kiiresti sinu piirkonnas tegelikult müüakse, ja meie andmebaasis on ostjad, kes otsivad kodu juba praegu.',
 
   // ---- Klientide tagasiside – ainult päris, kliendi loal. Tühi = ei näidata ----
+  // Allikas: oldevara.ee "Klientide tagasiside" (OldeVara päris kliendid, avaldatud OldeVara kodulehel)
   testimonials: [
-    // { text: 'Kati müüs meie korteri 3 nädalaga ja hind oli parem, kui lootsime.', name: 'Mari', place: 'Mustamäe' },
+    { text: 'Üritasin ka ise oma korterit alguses müüa, kuid asi hakkas „jooksma“, kui minuga võttis ühendust maakler Gert-Erik Linikoja… Kuuga oli minu jaoks väga heade tingimustega kindel ostja olemas!', name: 'Kätlin K.', place: 'endine Taludevahe tänava omanik' },
+    { text: 'Sandriga koostöö oli väga hea, ostja leidsime vaid paari nädalaga. Kogu kommunikatsioon oli kiire ja vahetu.', name: 'Taavi S.', place: 'Iltre tn 11 omanik' },
+    { text: 'Olen väga rahul Andreas Saaremi tehtud tööga. Hoiab sind kursis asjade käiguga ja teeb kõik võimaliku kiireks tehinguks.', name: 'Karin Suviste', place: 'endine Sõpruse puiestee korteriomanik' }
   ],
+  testimonialsSource: 'https://oldevara.ee/',
+
+  // ---- Meie maaklerid (oldevara.ee/kinnisvaramaaklerid). Tühi = plokki ei näidata ----
+  team: [
+    { name: 'Andreas Saarem', title: 'Vanemmaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Andreas-Saarem-1-800x800.jpg' },
+    { name: 'Gert-Erik Linikoja', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Gert-Erik-Linikoja-1-800x800.jpg' },
+    { name: 'Siim Hummal', title: 'Müügijuht', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Siim-Hummal-1-800x800.jpg' },
+    { name: 'Karl-Mikk Allas', title: 'Kinnisvaramaakler, Raplamaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Karl-Mikk-Allas-1-800x800.jpg' },
+    { name: 'Sander Kõiva', title: 'Kinnisvaramaakler, Pärnumaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Sander-Koiva-1-800x800.jpg' }
+  ],
+  teamLink: 'https://oldevara.ee/kinnisvaramaaklerid/',
 
   // ---- Hiljuti müüdud – ainult päris tehingud. Tühi = plokki ei näidata ----
   recentSales: [
@@ -59,7 +73,9 @@ window.LP_CONFIG = {
   },
 
   agents: {
-    'default': { name: '', title: '', photo: '' }
+    'default': { name: '', title: '', photo: '' },
+    '0071': { name: 'Karl-Mikk Allas', title: 'Kinnisvaramaakler, Raplamaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Karl-Mikk-Allas-1-800x800.jpg' },
+    '0068': { name: 'Sander Kõiva', title: 'Kinnisvaramaakler, Pärnumaa', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Sander-Koiva-1-800x800.jpg' }
     // '0482': { name: 'Kati Kask', title: 'Mustamäe ja Kristiine · 12 aastat', photo: 'img/kati.jpg' },
   },
 
