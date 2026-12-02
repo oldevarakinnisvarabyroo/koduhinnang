@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612021055">
-<script src="config.js?v=202612021055"></script>
+<link rel="stylesheet" href="style.css?v=202612021215">
+<script src="config.js?v=202612021215"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -63,8 +63,13 @@
 <button type="button" class="chip" data-v="eramaja" data-f="0.8" aria-pressed="false">Eramaja</button>
 <button type="button" class="chip" data-v="ridaelamu" data-f="0.85" aria-pressed="false">Rida- või paarismaja</button>
 </div></div>
-<label class="f"><span class="l">Piirkond</span><span class="in"><select name="region" id="region"></select></span></label>
-<label class="f"><span class="l">Aadress <span class="opt-l">(valikuline, aitab maakleril)</span></span><span class="in"><input name="address" autocomplete="street-address" placeholder="nt Sõpruse pst 200"></span></label>
+<div class="f" id="f-address"><label class="l" for="addr">Aadress</label>
+<div class="in ac"><input id="addr" name="address" type="text" autocomplete="off" spellcheck="false" placeholder="Alusta kirjutamist, nt Sõpruse pst 200" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl" aria-describedby="addrhint e-address">
+<ul class="acl" id="acl" role="listbox" aria-label="Leitud aadressid" hidden></ul></div>
+<p class="addrhint" id="addrhint" aria-live="polite"></p>
+<span class="ferr" id="e-address" hidden>Vali aadress nimekirjast või vali piirkond allpool.</span>
+<button type="button" class="linkbtn" id="regtoggle" aria-expanded="false" aria-controls="regwrap">Ei taha aadressi sisestada? Vali piirkond</button></div>
+<label class="f" id="regwrap" hidden><span class="l">Piirkond</span><span class="in"><select name="region" id="region"></select></span></label>
 </div>
 
 <div class="step" data-step="2">
@@ -214,6 +219,6 @@
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612021055"></script>
+<script src="app.js?v=202612021215"></script>
 </body>
 </html>

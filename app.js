@@ -80,8 +80,45 @@
   $('#why').textContent = C.whyUs || '';
   $('#whysec').hidden = !(C.whyUs || tm.length);
 
+  // ---------- piirkonnad (EHAK koodid) ----------
+  var AR = {}, AL = (C.areas||[]).map(function(a){ var o = {c:a[0], n:a[1], l:a[2], mk:a[3], p:a[4], f:a[5], h:a[6], k:a[7]}; AR[o.c] = o; return o });
+  function areaName(a){
+    if(!a) return '';
+    if(a.l==='lo' || a.l==='as'){ var up = AR[a.p]; return (up ? up.n.replace(/ linn$/,'') : '') + ', ' + a.n }
+    return a.n;
+  }
+  function chain(a){ var c = []; while(a){ c.push(a); a = a.p ? AR[a.p] : (a.l!=='mk' ? AR[a.mk] : null) } return c }
+  function ppm(a, type){
+    var ch = chain(a), flat = 0, house = 0;
+    ch.some(function(x){ if(x.f && x.k >= 15){ flat = x.f; return true } });
+    ch.some(function(x){ if(x.h){ house = x.h; return true } });
+    if(!flat) flat = house / 0.8 || 1500;
+    if(!house) house = flat * 0.8;
+    return type==='korter' ? flat : type==='eramaja' ? house : (flat + house) / 2;
+  }
   var sel = $('#region');
-  (C.regions||[]).forEach(function(r){var o=document.createElement('option'); o.value=r.id; o.textContent=r.name; sel.appendChild(o)});
+  (function(){
+    var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Vali piirkond'; sel.appendChild(ph);
+    AL.filter(function(a){ return a.l==='mk' }).forEach(function(m){
+      var g = document.createElement('optgroup'); g.label = m.n;
+      AL.filter(function(a){ return a.mk===m.c && (a.l==='ov' || a.l==='lo') }).forEach(function(a){
+        if(AL.some(function(x){ return x.p===a.c && x.l==='lo' })) return; // Tallinn / Kohtla-Järve: näita linnaosi
+        var o = document.createElement('option'); o.value = a.c; o.textContent = areaName(a); g.appendChild(o);
+      });
+      var o = document.createElement('option'); o.value = m.c; o.textContent = m.n + ', muu koht'; g.appendChild(o);
+      sel.appendChild(g);
+    });
+  })();
+  var hint = $('#addrhint');
+  function setArea(code, viaAddr){
+    var a = AR[code]; if(!a) return;
+    var ov = a.l==='as' ? a.p : a.c;
+    sel.value = $('option[value="'+ov+'"]', sel) ? ov : a.mk;
+    sel.dataset.exact = code;
+    fieldErr('address', false);
+    hint.textContent = viaAddr ? 'Piirkond: ' + areaName(a) + '. Arvutame sealsete päris tehinguhindade järgi.' : '';
+    drawPlan();
+  }
 
   // ---------- reklaami allikas ----------
   var qs = new URLSearchParams(location.search), src = {};
@@ -89,8 +126,78 @@
   try { if(Object.keys(src).length) sessionStorage.setItem('lp_src', JSON.stringify(src)); else src = JSON.parse(sessionStorage.getItem('lp_src')||'{}') } catch(e){}
   src.referrer = document.referrer || '';
   src.leht = location.href.split('?')[0];
+  var legacy = {'tln-kesklinn':'0298','tln-kristiine':'0339','tln-pirita':'0596','tln-pohja':'0614','tln-haabersti':'0176','tln-nomme':'0524','tln-mustamae':'0482','tln-lasna':'0387','harju':'0037','tartu':'0793','parnu':'0624'};
   var pre = (qs.get('piirkond')||'').replace(/[^a-z0-9-]/gi,'');
-  if(pre && $('option[value="'+pre+'"]', sel)) sel.value = pre;
+  pre = legacy[pre] || pre;
+
+  // ---------- aadressiotsing (Maa- ja Ruumiamet In-ADS, tasuta) ----------
+  var addr = $('#addr'), acl = $('#acl'), acRes = [], acIdx = -1, acT = null, acN = 0;
+  var regToggle = $('#regtoggle'), regWrap = $('#regwrap');
+  function showRegion(on){ regWrap.hidden = !on; regToggle.setAttribute('aria-expanded', on ? 'true' : 'false'); regToggle.hidden = on }
+  regToggle.addEventListener('click', function(){ showRegion(true); sel.focus() });
+  function pad(x){ return ('0000' + String(x||'')).slice(-4) }
+  function acClose(){ acl.hidden = true; addr.setAttribute('aria-expanded','false'); addr.removeAttribute('aria-activedescendant'); acIdx = -1 }
+  function acRender(){
+    acl.innerHTML = '';
+    acRes.forEach(function(r, i){
+      var li = document.createElement('li'); li.id = 'aco'+i; li.setAttribute('role','option'); li.setAttribute('aria-selected', i===acIdx ? 'true' : 'false');
+      var b = document.createElement('b'); b.textContent = r.t; var sp = document.createElement('span'); sp.textContent = r.s;
+      li.appendChild(b); li.appendChild(sp);
+      li.addEventListener('mousedown', function(e){ e.preventDefault(); acPick(i) });
+      acl.appendChild(li);
+    });
+    acl.hidden = !acRes.length; addr.setAttribute('aria-expanded', acRes.length ? 'true' : 'false');
+    if(acIdx >= 0){ addr.setAttribute('aria-activedescendant', 'aco'+acIdx); acl.children[acIdx].scrollIntoView({block:'nearest'}) }
+    else addr.removeAttribute('aria-activedescendant');
+  }
+  function matchArea(x){
+    var ov = pad(x.ehakov), ehak = pad(x.ehak), mk = pad(x.ehakmk);
+    if(AR[ehak] && AR[ehak].l==='lo') return ehak;
+    if(x.asum && (ov==='0793' || ov==='0624')){
+      var lo = String(x.asum).split(',')[0].replace(/ linnaosa$/,'').trim();
+      var hit = AL.filter(function(a){ return a.l==='as' && a.p===ov && a.n===lo })[0];
+      if(hit) return hit.c;
+    }
+    if(AR[ov]) return ov;
+    return AR[mk] ? mk : '';
+  }
+  function acSearch(q){
+    var n = ++acN;
+    fetch('https://inaadress.maaamet.ee/inaadress/gazetteer?results=8&address=' + encodeURIComponent(q))
+      .then(function(r){ return r.json() })
+      .then(function(j){
+        if(n !== acN) return;
+        var seen = {};
+        acRes = (j.addresses||[]).filter(function(x){ var k = x.pikkaadress; if(!k || seen[k]) return false; seen[k] = 1; return true }).slice(0,6).map(function(x){
+          var place = x.asustusyksus && x.asustusyksus !== x.omavalitsus ? x.asustusyksus + ', ' + x.omavalitsus : (x.omavalitsus || x.maakond || '');
+          return { t: x.aadresstekst || x.pikkaadress, s: place, code: matchArea(x), full: x.ipikkaadress || x.pikkaadress };
+        });
+        acIdx = -1; acRender();
+      })
+      .catch(function(){ if(n === acN){ acRes = []; acClose(); showRegion(true) } });
+  }
+  function acPick(i){
+    var r = acRes[i]; if(!r) return;
+    addr.value = r.full;
+    acClose();
+    if(r.code) setArea(r.code, true); else showRegion(true);
+  }
+  addr.addEventListener('input', function(){
+    delete sel.dataset.exact; hint.textContent = '';
+    if(regWrap.hidden) sel.value = '';
+    clearTimeout(acT);
+    var q = addr.value.trim();
+    if(q.length < 3){ acRes = []; acClose(); return }
+    acT = setTimeout(function(){ acSearch(q) }, 220);
+  });
+  addr.addEventListener('keydown', function(e){
+    if(acl.hidden || !acRes.length) return;
+    if(e.key==='ArrowDown'){ e.preventDefault(); acIdx = (acIdx + 1) % acRes.length; acRender() }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); acIdx = (acIdx - 1 + acRes.length) % acRes.length; acRender() }
+    else if(e.key==='Enter'){ e.preventDefault(); acPick(acIdx < 0 ? 0 : acIdx) }
+    else if(e.key==='Escape'){ acClose() }
+  });
+  addr.addEventListener('blur', function(){ setTimeout(acClose, 150) });
 
   // ---------- olek ----------
   var st = { rooms: 2, floor: 3 };
@@ -117,7 +224,9 @@
     set(st[k]);
   });
   form.elements.area.addEventListener('input', function(){ fieldErr('area', false); drawPlan() });
-  sel.addEventListener('change', drawPlan);
+  sel.addEventListener('change', function(){ delete sel.dataset.exact; hint.textContent = ''; if(sel.value) fieldErr('address', false); drawPlan() });
+  if(pre && AR[pre]){ setArea(pre, false); showRegion(true) }
+  else if(C.defaultArea && AR[C.defaultArea]) setArea(C.defaultArea, false);
   ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('input', function(){ fieldErr(n, false) }) });
   form.elements.consent.addEventListener('change', function(){ $('#f-consent').classList.remove('bad') });
 
@@ -162,15 +271,17 @@
   }
 
   function calc(){
-    var reg = (C.regions||[]).filter(function(r){return r.id===sel.value})[0] || C.regions[0];
-    var raw = area() * reg.ppm * pick('era').f * pick('cond').f * pick('type').f;
+    var a = AR[sel.dataset.exact] || AR[sel.value] || AR['0037'];
+    var regName = areaName(a);
+    var raw = area() * ppm(a, pick('type').v) * pick('era').f * pick('cond').f;
     var r = function(n){return Math.round(n/1000)*1000};
-    var ag = (C.agents||{})[reg.id] || (C.agents||{})['default'] || {};
-    est = {low:r(raw*0.92), high:r(raw*1.08), region:reg.name, buyers:reg.buyers||0, agent:ag.name||''};
-    $('#sum').textContent = pick('type').t + ', ' + (val('address') ? val('address') + ', ' : '') + reg.name + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
+    var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
+    var Ag = C.agents || {}, ag = Ag[a.c] || Ag[a.p] || Ag[a.mk] || Ag['default'] || {};
+    est = {low:r(raw*0.92), high:r(raw*1.08), region:regName, buyers:nb, agent:ag.name||''};
+    $('#sum').textContent = pick('type').t + ', ' + (val('address') || regName) + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
     var b = $('#buyers');
-    b.hidden = !(reg.buyers > 0);
-    if(reg.buyers > 0){ $('#bcount').textContent = reg.buyers; $('#btext').textContent = 'aktiivset ostjat otsib meie andmebaasis praegu kodu piirkonnas ' + reg.name + '.' }
+    b.hidden = !(nb > 0);
+    if(nb > 0){ $('#bcount').textContent = nb; $('#btext').textContent = 'aktiivset ostjat otsib meie andmebaasis praegu kodu piirkonnas ' + regName + '.' }
     $('#agent').hidden = !ag.name;
     if(ag.name){
       $('#agname').textContent = ag.name; $('#agtitle').textContent = ag.title || '';
@@ -221,6 +332,7 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(step===1 && !sel.value){ fieldErr('address', true); showRegion(true); addr.focus(); return }
     if(step===2 && !(area() >= 10 && area() <= 2000)){ fieldErr('area', true); form.elements.area.focus(); return }
     if(step===3 && !pick('timing')){ fieldErr('timing', true); return }
     if(step<4) return show(step+1);
