@@ -26,6 +26,7 @@ window.LP_CONFIG = {
   // ---- Analüütika (laetakse alles pärast küpsiste nõusolekut) ----
   metaPixelId: '',   // nt '123456789012345'
   ga4Id: 'G-P30ZNDJXRF',
+  clarityId: '',     // Microsoft Clarity projekti ID (salvestused + soojuskaardid)
 
   // ---- Lubadus: tagasihelistamise aeg tööajal. Tühi '' = ei näidata ----
   callbackPromise: '1 tööpäeva',

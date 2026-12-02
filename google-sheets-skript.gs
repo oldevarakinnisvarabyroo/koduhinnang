@@ -12,6 +12,13 @@
  *      vali Täpsemalt → Ava ... (ohtlik) – see on sinu enda skript).
  * 5. Kopeeri veebirakenduse URL (https://script.google.com/macros/s/.../exec)
  *    ja pane see config.js faili väljale formEndpoint.
+ *
+ * PIPEDRIVE (valikuline) – iga päring tekib Pipedrive'i Leads inbox'i:
+ * 1. Pipedrive: profiilipilt → Isiklikud eelistused → API → kopeeri isiklik API-tunnus.
+ * 2. Apps Script: vasakul hammasratas (Projekti seaded) → Skripti atribuudid →
+ *    Lisa skripti atribuut: nimi PIPEDRIVE_TOKEN, väärtus = see tunnus → Salvesta.
+ * 3. Valikuline: käivita üks kord funktsioon testPipedrive (loob test-lead'i).
+ * Uut juurutust pole vaja – atribuuti loetakse iga päringu juures.
  */
 
 // Kuhu e-kiri saadetakse. Mitu aadressi komaga: 'mari@oldevara.ee,jaan@oldevara.ee'
@@ -56,11 +63,42 @@ function doPost(e) {
       'Allikas: ' + (d.utm_source || d.referrer || 'otse') + (d.utm_campaign ? ' / ' + d.utm_campaign : ''),
       'Kõik päringud: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
     ].join('\n');
+    var pd = '';
+    try { pd = pipedrive_(d, keha); } catch (err) { pd = 'Pipedrive viga: ' + err; }
+    if (pd) keha += '\n' + pd;
     MailApp.sendEmail(EPOSTID, d._subject || 'Uus päring koduhinnang.ee-st', keha);
     return ok_();
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---- Pipedrive: isik + lead + märge ----
+function pipedrive_(d, keha) {
+  var token = PropertiesService.getScriptProperties().getProperty('PIPEDRIVE_TOKEN');
+  if (!token) return '';
+  var api = function (tee, sisu) {
+    var r = UrlFetchApp.fetch('https://api.pipedrive.com/v1/' + tee + '?api_token=' + encodeURIComponent(token), {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(sisu), muteHttpExceptions: true
+    });
+    var j = JSON.parse(r.getContentText() || '{}');
+    if (!j.success) throw new Error(tee + ': ' + r.getContentText().slice(0, 200));
+    return j.data;
+  };
+  var isik = { name: d.nimi || 'Nimetu (koduhinnang.ee)' };
+  if (d.telefon) isik.phone = [{ value: String(d.telefon), primary: true, label: 'mobile' }];
+  if (d.email) isik.email = [{ value: String(d.email), primary: true, label: 'home' }];
+  var p = api('persons', isik);
+  var pealkiri = '[' + (d.prioriteet || 'päring') + '] ' + (d.tyyp || 'Kodu') + ', ' + (d.piirkond || '') +
+    (d.aadress ? ', ' + d.aadress : '') + ' – koduhinnang.ee';
+  var lead = api('leads', { title: pealkiri, person_id: p.id });
+  api('notes', { content: keha.replace(/\n/g, '<br>'), lead_id: lead.id });
+  return 'Pipedrive: lead loodud (' + pealkiri + ')';
+}
+
+function testPipedrive() {
+  Logger.log(pipedrive_({ nimi: 'TEST Koduhinnang', telefon: '+3725000000', email: 'test@example.com',
+    prioriteet: 'TEST', tyyp: 'korter', piirkond: 'Tallinn' }, 'Test-lead, võib kustutada.'));
 }
 
 function ok_() {
