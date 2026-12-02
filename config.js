@@ -63,6 +63,14 @@ window.LP_CONFIG = {
     // '0482': { name: 'Kati Kask', title: 'Mustamäe ja Kristiine · 12 aastat', photo: 'img/kati.jpg' },
   },
 
+  // ---- Ehitusaasta mõju (Maa- ja Ruumiamet, statistika.kataster.ee, 11.2025–10.2026) ----
+  // Hind ehitusaasta järgi / piirkonna keskmine. Järjekord: enne 1945, 1945–1990, 1991–2014, 2015 või hiljem.
+  // harju = Harju maakond; muu = ülejäänud Eesti (iga maakonna sees arvutatud ja tehingute arvuga kaalutud).
+  eraFactors: {
+    harju: { korter: [1.14, 0.88, 1.01, 1.34], maja: [0.88, 0.89, 0.96, 1.31] },
+    muu:   { korter: [0.85, 0.94, 1.11, 1.62], maja: [0.67, 0.98, 0.93, 1.98] }
+  },
+
   // ---- Asulad ja Tallinna asumid (täpsem kui vald): Maa- ja Ruumiamet, statistika.kataster.ee, 11.2025–10.2026 ----
   // kood (EHAK asustusüksus / Tallinna asum A...): [nimi, vald/linnaosa, korter [€/m², tehinguid], eramu [€/m², tehinguid], elamukrunt [€/m², tehinguid]]
   // Lisatud ainult kui korteritehinguid ≥10, eramuid ≥5, krunte ≥6. Väike tehingute arv segatakse valla hinnaga.

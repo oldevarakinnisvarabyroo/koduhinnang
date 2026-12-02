@@ -318,12 +318,21 @@
     $('#plancap').textContent = 'Elamukrunt, ' + (area() ? val('area') + ' m²' : '… m²');
   }
 
+  function eraIdx(){ var b = $('[data-group="era"] [aria-pressed="true"]'); return b ? $$('[data-group="era"] button').indexOf(b) : 1 }
+  function eraF(a){
+    var E = C.eraFactors, i = eraIdx(), t = pick('type').v;
+    if(!E) return pick('era').f;
+    var set = a && a.mk === '0037' ? E.harju : E.muu;
+    if(t === 'korter') return set.korter[i];
+    if(t === 'eramaja') return set.maja[i];
+    return (set.korter[i] + set.maja[i]) / 2;
+  }
   function calc(){
     var a = AR[sel.dataset.exact] || AR[sel.value] || AR['0037'];
     var as = ASU[sel.dataset.asula] || null;
     var regName = as ? as[0] + ', ' + areaName(a) : areaName(a);
     var land = isLand();
-    var raw = land ? area() * landPpm(a, as) : area() * ppm(a, pick('type').v, as) * pick('era').f * pick('cond').f;
+    var raw = land ? area() * landPpm(a, as) : area() * ppm(a, pick('type').v, as) * eraF(a) * (eraIdx()===3 ? Math.min(1, pick('cond').f) : pick('cond').f);
     var r = function(n){return Math.round(n/1000)*1000};
     var sp = land ? 0.2 : 0.08;
     var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
