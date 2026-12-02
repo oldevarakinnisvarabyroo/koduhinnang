@@ -332,7 +332,14 @@
     var as = ASU[sel.dataset.asula] || null;
     var regName = as ? as[0] + ', ' + areaName(a) : areaName(a);
     var land = isLand();
-    var raw = land ? area() * landPpm(a, as) : area() * ppm(a, pick('type').v, as) * eraF(a) * (eraIdx()===3 ? Math.min(1, pick('cond').f) : pick('cond').f);
+    var raw;
+    if(land) raw = area() * landPpm(a, as);
+    else {
+      var tv = pick('type').v, local = ppm(a, tv, as), county = ppm(AR[a.mk] || a, tv, null);
+      // ehitusaasta tegur on mõõdetud maakonna keskmise suhtes; kui kohalik hind on juba kõrgem (uuem hoonestus), mõju väiksem
+      var damp = Math.min(1, county / local), ef = 1 + (eraF(a) - 1) * damp;
+      raw = area() * local * ef * (eraIdx()===3 ? Math.min(1, pick('cond').f) : pick('cond').f);
+    }
     var r = function(n){return Math.round(n/1000)*1000};
     var sp = land ? 0.2 : 0.08;
     var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
