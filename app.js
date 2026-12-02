@@ -269,6 +269,8 @@
   });
   form.elements.area.addEventListener('input', function(){ fieldErr('area', false); drawPlan() });
   sel.addEventListener('change', function(){ delete sel.dataset.exact; delete sel.dataset.asula; hint.textContent = ''; if(sel.value) fieldErr('address', false); drawPlan() });
+  var preT = (qs.get('tyyp')||'').replace(/[^a-z]/g,'');
+  if(preT){ var tb = $('[data-group="type"] [data-v="'+preT+'"]'); if(tb) tb.click() }
   if(pre && AR[pre]){ setArea(pre, false); showRegion(true) }
   else if(C.defaultArea && AR[C.defaultArea]) setArea(C.defaultArea, false);
   ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('input', function(){ fieldErr(n, false) }) });
