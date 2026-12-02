@@ -16,8 +16,9 @@ Kui soovid päringuid Google Sheetsi, CRM-i või SMS-iga maaklerile, kasuta Form
 
 ## 2. Täida config.js
 - Ettevõtte andmed (juriidiline nimi, registrikood, aadress, telefon, e-post). **Kohustuslik.**
-- `regions[].ppm` – asenda näidishinnad Maa-ameti hinnastatistikaga (maaamet.ee → Kinnisvara → Hinnastatistika).
-- `regions[].buyers` – aktiivsete ostjate arv teie CRM-ist. Uuenda kord kuus.
+- `areas` – hinnad EHAK koodi järgi (maakond, vald/linn, Tallinna ja Kohtla-Järve linnaosad, Tartu ja Pärnu linnaosad): korteri ja eramu mediaan €/m² + tehingute arv. Allikas kinnisvarakanal.ee/hinnastatistika (Maa- ja Ruumiameti tehingud, 12 kuud). Uuendatakse kord kvartalis.
+- Aadressiväli otsib aadressi Maa- ja Ruumiameti tasuta teenusest In-ADS ja valib piirkonna koodi järgi automaatselt.
+- `buyers` – aktiivsete ostjate arv CRM-ist piirkonna koodi järgi, nt `'0482': 14` (Mustamäe).
 - `agents`, `recentSales`, `testimonials`, `stats` – **ainult päris andmed.** Tühjad plokid on lehel peidus.
 - `callbackPromise` – luba ainult sellist aega, mida maaklerid päriselt peavad.
 
