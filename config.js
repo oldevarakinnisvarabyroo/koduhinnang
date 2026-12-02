@@ -39,7 +39,7 @@ window.LP_CONFIG = {
   ],
 
   // ---- "Miks Oldevara" tekst. Tühi '' = plokki ei näidata (kui ka tagasisidet pole) ----
-  whyUs: 'Oldevaral on praegu müügis üle 100 kodu. Näeme iga päev, mis hinnaga ja kui kiiresti sinu piirkonnas tegelikult müüakse, ja meie andmebaasis on ostjad, kes otsivad kodu juba praegu.',
+  whyUs: 'OldeVaral on praegu müügis üle 100 kodu. Näeme iga päev, mis hinnaga ja kui kiiresti sinu piirkonnas tegelikult müüakse, ja meie andmebaasis on ostjad, kes otsivad kodu juba praegu.',
 
   // ---- Klientide tagasiside – ainult päris, kliendi loal. Tühi = ei näidata ----
   // Allikas: oldevara.ee "Klientide tagasiside" (OldeVara päris kliendid, avaldatud OldeVara kodulehel)
