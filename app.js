@@ -88,18 +88,32 @@
     return a.n;
   }
   function chain(a){ var c = []; while(a){ c.push(a); a = a.p ? AR[a.p] : (a.l!=='mk' ? AR[a.mk] : null) } return c }
-  function ppm(a, type){
+  function ppm(a, type, as){
     var ch = chain(a), flat = 0, house = 0;
     ch.some(function(x){ if(x.f && x.k >= 15){ flat = x.f; return true } });
     ch.some(function(x){ if(x.h){ house = x.h; return true } });
     if(!flat) flat = house / 0.8 || 1500;
     if(!house) house = flat * 0.8;
+    // asula / asumi tase: väikese tehingute arvu korral segame valla hinnaga
+    var mix = function(own, base, k0){ return own ? (own[0]*own[1] + base*k0) / (own[1] + k0) : base };
+    if(as){ flat = mix(as[2], flat, 10); house = mix(as[3], house, 5) }
     return type==='korter' ? flat : type==='eramaja' ? house : (flat + house) / 2;
   }
-  function landPpm(a){
+  var ASU = C.asulad || {};
+  function asulaFor(x){
+    var e = ('0000' + String(x.ehak||'')).slice(-4), ov = ('0000' + String(x.ehakov||'')).slice(-4);
+    if(ov === '0784' && x.asum){
+      var nm = String(x.asum).replace(/ asum$/,'').trim();
+      for(var k in ASU){ if(k.charAt(0)==='A' && ASU[k][0]===nm) return k }
+    }
+    return ASU[e] ? e : '';
+  }
+  function landPpm(a, as){
     var L = C.land || {}, v = 0;
     chain(a).some(function(x){ var d = L[x.c]; if(d && d[0] && d[1] >= 10){ v = d[0]; return true } });
-    return v || 5;
+    v = v || 5;
+    if(as && as[4]) v = (as[4][0]*as[4][1] + v*6) / (as[4][1] + 6);
+    return v;
   }
   function isLand(){ var t = pick('type'); return !!t && t.v === 'krunt' }
   function typeUI(){
@@ -127,13 +141,15 @@
     });
   })();
   var hint = $('#addrhint');
-  function setArea(code, viaAddr){
+  function setArea(code, viaAddr, asu){
     var a = AR[code]; if(!a) return;
+    if(asu && ASU[asu]) sel.dataset.asula = asu; else delete sel.dataset.asula;
     var ov = a.l==='as' ? a.p : a.c;
     sel.value = $('option[value="'+ov+'"]', sel) ? ov : a.mk;
     sel.dataset.exact = code;
     fieldErr('address', false);
-    hint.textContent = viaAddr ? 'Piirkond: ' + areaName(a) + '. Arvutame sealsete päris tehinguhindade järgi.' : '';
+    var an = asu && ASU[asu] ? ASU[asu][0] + ' (' + areaName(a) + ')' : areaName(a);
+    hint.textContent = viaAddr ? 'Piirkond: ' + an + '. Arvutame sealsete päris tehinguhindade järgi.' : '';
     drawPlan();
   }
 
@@ -187,7 +203,7 @@
         var seen = {};
         acRes = (j.addresses||[]).filter(function(x){ var k = x.pikkaadress; if(!k || seen[k]) return false; seen[k] = 1; return true }).slice(0,6).map(function(x){
           var place = x.asustusyksus && x.asustusyksus !== x.omavalitsus ? x.asustusyksus + ', ' + x.omavalitsus : (x.omavalitsus || x.maakond || '');
-          return { t: x.aadresstekst || x.pikkaadress, s: place, code: matchArea(x), full: x.ipikkaadress || x.pikkaadress };
+          return { t: x.aadresstekst || x.pikkaadress, s: place, code: matchArea(x), asu: asulaFor(x), full: x.ipikkaadress || x.pikkaadress };
         });
         acIdx = -1; acRender();
       })
@@ -197,10 +213,10 @@
     var r = acRes[i]; if(!r) return;
     addr.value = r.full;
     acClose();
-    if(r.code) setArea(r.code, true); else showRegion(true);
+    if(r.code) setArea(r.code, true, r.asu); else showRegion(true);
   }
   addr.addEventListener('input', function(){
-    delete sel.dataset.exact; hint.textContent = '';
+    delete sel.dataset.exact; delete sel.dataset.asula; hint.textContent = '';
     if(regWrap.hidden) sel.value = '';
     clearTimeout(acT);
     var q = addr.value.trim();
@@ -242,7 +258,7 @@
     set(st[k]);
   });
   form.elements.area.addEventListener('input', function(){ fieldErr('area', false); drawPlan() });
-  sel.addEventListener('change', function(){ delete sel.dataset.exact; hint.textContent = ''; if(sel.value) fieldErr('address', false); drawPlan() });
+  sel.addEventListener('change', function(){ delete sel.dataset.exact; delete sel.dataset.asula; hint.textContent = ''; if(sel.value) fieldErr('address', false); drawPlan() });
   if(pre && AR[pre]){ setArea(pre, false); showRegion(true) }
   else if(C.defaultArea && AR[C.defaultArea]) setArea(C.defaultArea, false);
   ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('input', function(){ fieldErr(n, false) }) });
@@ -304,9 +320,10 @@
 
   function calc(){
     var a = AR[sel.dataset.exact] || AR[sel.value] || AR['0037'];
-    var regName = areaName(a);
+    var as = ASU[sel.dataset.asula] || null;
+    var regName = as ? as[0] + ', ' + areaName(a) : areaName(a);
     var land = isLand();
-    var raw = land ? area() * landPpm(a) : area() * ppm(a, pick('type').v) * pick('era').f * pick('cond').f;
+    var raw = land ? area() * landPpm(a, as) : area() * ppm(a, pick('type').v, as) * pick('era').f * pick('cond').f;
     var r = function(n){return Math.round(n/1000)*1000};
     var sp = land ? 0.2 : 0.08;
     var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
