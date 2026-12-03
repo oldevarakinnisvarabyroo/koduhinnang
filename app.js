@@ -419,6 +419,25 @@
       else { av.style.backgroundImage = ''; av.textContent = ag.name.split(' ').map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase() }
     }
     revealPrice();
+    logEstimate();
+  }
+  // Anonüümne hinnangu logi (ilma kontaktita) – Google Sheetsi lehele "Hinnangud"
+  var loggedKeys = {};
+  function logEstimate(){
+    if(!C.formEndpoint || val('company')) return;
+    var rec = {
+      _type: 'hinnang',
+      tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
+      pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
+      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t,
+      hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €', tapsus: est.conf || '',
+      utm_source: src.utm_source||'', utm_campaign: src.utm_campaign||'', gclid: src.gclid ? 'jah' : '', referrer: src.referrer
+    };
+    var key = [rec.tyyp, rec.aadress, rec.piirkond, rec.pind_m2, rec.ehitatud, rec.seisukord].join('|');
+    if(loggedKeys[key]) return; loggedKeys[key] = 1;
+    try {
+      fetch(C.formEndpoint, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(rec), keepalive:true}).catch(function(){});
+    } catch(e){}
   }
   function revealPrice(){
     var el = $('#price'), pp = $('#planprice');

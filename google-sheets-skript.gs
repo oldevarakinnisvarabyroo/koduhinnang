@@ -42,6 +42,7 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents || '{}');
     if (d.company) return ok_(); // spämmirobot
+    if (d._type === 'hinnang') return logiHinnang_(d); // anonüümne kalkulaatori kasutus, e-kirja ei saadeta
 
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
     // Päiserida: loo või lisa puuduvad veerud lõppu (vanad read jäävad paika)
@@ -119,6 +120,18 @@ function pipedrive_(d, keha) {
 function testPipedrive() {
   Logger.log(pipedrive_({ nimi: 'TEST Koduhinnang', telefon: '+3725000000', email: 'test@example.com',
     prioriteet: 'TEST', tyyp: 'korter', piirkond: 'Tallinn' }, 'Test-lead, võib kustutada.'));
+}
+
+// ---- Anonüümne hinnangute logi (leht "Hinnangud") ----
+var H_VEERUD = ['aeg', 'tyyp', 'piirkond', 'aadress', 'pind_m2', 'tube', 'korrus', 'ehitatud', 'seisukord',
+  'muugiplaan', 'hinnang', 'tapsus', 'utm_source', 'utm_campaign', 'gclid', 'referrer'];
+function logiHinnang_(d) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Hinnangud') || ss.insertSheet('Hinnangud');
+  if (sh.getLastRow() === 0) { sh.appendRow(H_VEERUD); sh.getRange(1, 1, 1, H_VEERUD.length).setFontWeight('bold'); sh.setFrozenRows(1); }
+  d.aeg = Utilities.formatDate(new Date(), 'Europe/Tallinn', 'dd.MM.yyyy HH:mm');
+  sh.appendRow(H_VEERUD.map(function (k) { return d[k] == null ? '' : String(d[k]).slice(0, 300); }));
+  return ok_();
 }
 
 function ok_() {
