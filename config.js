@@ -44,16 +44,19 @@ window.LP_CONFIG = {
   // ---- Klientide tagasiside – ainult päris, kliendi loal. Tühi = ei näidata ----
   // Allikas: oldevara.ee "Klientide tagasiside" (OldeVara päris kliendid, avaldatud OldeVara kodulehel)
   testimonials: [
+    { text: 'Gert-Erik müüs minu korteri, mille müük ei olnud sugugi kergete killast, kiiresti, professionaalselt ja igati asjakohase hinnaga.', place: 'endine Tohu tänava omanik' },
     { text: 'Üritasin ka ise oma korterit alguses müüa, kuid asi hakkas „jooksma“, kui minuga võttis ühendust maakler Gert-Erik Linikoja… Kuuga oli minu jaoks väga heade tingimustega kindel ostja olemas!', place: 'endine Taludevahe tänava omanik' },
     { text: 'Sandriga koostöö oli väga hea, ostja leidsime vaid paari nädalaga. Kogu kommunikatsioon oli kiire ja vahetu.', place: 'Iltre tänava kodu omanik' },
-    { text: 'Olen väga rahul Andreas Saaremi tehtud tööga. Hoiab sind kursis asjade käiguga ja teeb kõik võimaliku kiireks tehinguks.', place: 'endine Sõpruse puiestee korteriomanik' }
+    { text: 'Olen väga rahul Andreas Saaremi tehtud tööga. Hoiab sind kursis asjade käiguga ja teeb kõik võimaliku kiireks tehinguks.', place: 'endine Sõpruse puiestee korteriomanik' },
+    { text: 'Tubli maakler Andreas Saarem on korrektne ja alati oli olemas ülevaade tegevustest. Suhtleb ja on avatud oma tegevustes.', place: 'endine Laevastiku tänava korteriomanik' },
+    { text: 'Soovin kinnitada, et Siim Hummal oli väga paindlik, sooja olekuga ja arukas maakler.', place: 'endine Aia tänava omanik' }
   ],
 
   // ---- Meie maaklerid (oldevara.ee/kinnisvaramaaklerid). Tühi = plokki ei näidata ----
   team: [
-    { name: 'Andreas Saarem', title: 'Vanemmaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Andreas-Saarem-1-800x800.jpg' },
+    { name: 'Andreas Saarem', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Andreas-Saarem-1-800x800.jpg' },
     { name: 'Gert-Erik Linikoja', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Gert-Erik-Linikoja-1-800x800.jpg' },
-    { name: 'Siim Hummal', title: 'Müügijuht', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Siim-Hummal-1-800x800.jpg' },
+    { name: 'Siim Hummal', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Siim-Hummal-1-800x800.jpg' },
     { name: 'Karl-Mikk Allas', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Karl-Mikk-Allas-1-800x800.jpg' },
     { name: 'Sander Kõiva', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/02/OldeVara-Kinnisvaraburoo-Kodulehekulg-Sander-Koiva-1-800x800.jpg' },
     { name: 'Olga Nirk', title: 'Kinnisvaramaakler', photo: 'https://oldevara.ee/wp-content/uploads/2026/10/OldeVara-Kinnisvaraburoo-Kodulehekulg-Olga-Nirk-1-1000x1000-1-800x800.jpg' },

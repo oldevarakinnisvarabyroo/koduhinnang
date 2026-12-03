@@ -251,3 +251,12 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .team-more{display:inline-block;margin-top:14px;font-size:14px;color:var(--blue)}
 .q-src{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .q-src a{color:var(--muted)}
+
+/* ---- tagasiside vahetumine ---- */
+.quotes{transition:opacity .25s ease}
+.quotes.qfade{opacity:0}
+.quotes figure{min-height:132px}
+.qdots{display:flex;gap:8px;margin-top:14px}
+.qdots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--hair);cursor:pointer}
+.qdots button[aria-current="true"]{background:var(--blue)}
+.qdots button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

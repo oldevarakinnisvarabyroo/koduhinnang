@@ -71,11 +71,32 @@
   $('#salesec').hidden = !sales.length;
 
   var tm = C.testimonials||[];
-  tm.forEach(function(t){
-    var f = document.createElement('figure'); f.innerHTML = '<blockquote></blockquote><figcaption></figcaption>';
-    $('blockquote',f).textContent = '„' + t.text + '“'; $('figcaption',f).textContent = [t.name, t.place].filter(Boolean).join(', ');
-    $('#quotes').appendChild(f);
-  });
+  // Tagasiside: 2 korraga, vahetuvad iga 8 s järel (peatub hiirega peale minnes; vähendatud liikumise korral ei vaheta)
+  var qbox = $('#quotes'), qPer = 2, qPage = 0, qTimer = null;
+  function qRender(){
+    qbox.innerHTML = '';
+    for(var i = 0; i < Math.min(qPer, tm.length); i++){
+      var t = tm[(qPage * qPer + i) % tm.length];
+      var f = document.createElement('figure'); f.innerHTML = '<blockquote></blockquote><figcaption></figcaption>';
+      $('blockquote',f).textContent = '„' + t.text + '“'; $('figcaption',f).textContent = [t.name, t.place].filter(Boolean).join(', ');
+      qbox.appendChild(f);
+    }
+    $$('#qdots button').forEach(function(b, i){ b.setAttribute('aria-current', i === qPage ? 'true' : 'false') });
+  }
+  var qPages = Math.ceil(tm.length / qPer);
+  if(qPages > 1){
+    var dots = document.createElement('div'); dots.id = 'qdots'; dots.className = 'qdots'; dots.setAttribute('aria-label', 'Tagasiside lehed');
+    for(var p = 0; p < qPages; p++){ (function(p){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Näita tagasisidet ' + (p+1)); b.addEventListener('click', function(){ qPage = p; qRender(); qStart() }); dots.appendChild(b) })(p) }
+    qbox.parentNode.insertBefore(dots, qbox.nextSibling);
+  }
+  function qStart(){
+    clearInterval(qTimer);
+    if(qPages < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    qTimer = setInterval(function(){ qPage = (qPage + 1) % qPages; qbox.classList.add('qfade'); setTimeout(function(){ qRender(); qbox.classList.remove('qfade') }, 250) }, 8000);
+  }
+  qbox.addEventListener('mouseenter', function(){ clearInterval(qTimer) });
+  qbox.addEventListener('mouseleave', qStart);
+  qRender(); qStart();
   $('#quotes').hidden = !tm.length;
   $('#quotesh').hidden = !tm.length;
   if(tm.length && C.testimonialsSource){ $('#qsrc').hidden = false; $('#qsrcl').href = C.testimonialsSource }
