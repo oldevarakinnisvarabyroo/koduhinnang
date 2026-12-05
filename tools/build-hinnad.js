@@ -7,7 +7,8 @@ const window = {};
 eval(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8'));
 const C = window.LP_CONFIG;
 const SITE = 'https://koduhinnang.ee';
-const SEIS = process.env.SEIS || 'detsember 2026';
+const KUUD = ['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
+const SEIS = process.env.SEIS || (KUUD[new Date().getMonth()] + ' ' + new Date().getFullYear());
 const V = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/style\.css\?v=(\d+)/)[1];
 
 const AR = {}, AL = C.areas.map(a => { const o = {c:a[0], n:a[1], l:a[2], mk:a[3], p:a[4], f:a[5], h:a[6], k:a[7]}; AR[o.c] = o; return o });
