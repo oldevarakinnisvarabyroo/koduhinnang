@@ -1,6 +1,6 @@
-.hp{padding-top:28px;padding-bottom:64px;max-width:920px}
-.hp h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 18px}
-.hp h2{font-size:24px;margin:0 0 12px}
+.hpage{padding-top:28px;padding-bottom:64px;max-width:920px}
+.hpage h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 18px}
+.hpage h2{font-size:24px;margin:0 0 12px}
 .bc{font-size:14px;color:var(--muted)}
 .bc a{color:var(--blue)}
 .lede{font-size:18.5px;max-width:68ch;margin:0 0 26px}

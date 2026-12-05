@@ -148,7 +148,7 @@ ${ld ? '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>' 
 </a>
 <nav><a href="/hinnad/">Hinnad piirkonniti</a><a href="/#hinda">Hinda oma kodu</a><a class="tel" href="tel:+3726601818">+372 660 1818</a></nav>
 </div></header>
-<main class="wrap hp">
+<main class="wrap hpage">
 ${body}
 </main>
 <footer><div class="wrap">
