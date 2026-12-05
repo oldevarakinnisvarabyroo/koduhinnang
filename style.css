@@ -260,3 +260,8 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .qdots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--hair);cursor:pointer}
 .qdots button[aria-current="true"]{background:var(--blue)}
 .qdots button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.gets{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px;font-size:15px}
+.gets li{position:relative;padding-left:26px;line-height:1.4}
+.gets li::before{content:"";position:absolute;left:4px;top:4px;width:10px;height:6px;border-left:2.4px solid var(--ok);border-bottom:2.4px solid var(--ok);transform:rotate(-45deg)}
+.either{font-size:14px;color:var(--muted);margin:0 0 10px}

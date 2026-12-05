@@ -292,7 +292,9 @@
   sel.addEventListener('change', function(){ delete sel.dataset.exact; delete sel.dataset.asula; hint.textContent = ''; if(sel.value) fieldErr('address', false); drawPlan() });
   var preT = (qs.get('tyyp')||'').replace(/[^a-z]/g,'');
   if(preT){ var tb = $('[data-group="type"] [data-v="'+preT+'"]'); if(tb) tb.click() }
-  if(pre && AR[pre]){ setArea(pre, false); showRegion(true) }
+  var preA = (qs.get('asula')||'').replace(/[^A-Za-z0-9]/g,'');
+  if(preA && ASU[preA] && AR[ASU[preA][1]]){ setArea(ASU[preA][1], false, preA); hint.textContent = 'Piirkond: ' + ASU[preA][0] + ' (' + areaName(AR[ASU[preA][1]]) + '). Sisesta aadress täpsema tulemuse jaoks.' }
+  else if(pre && AR[pre]){ setArea(pre, false); showRegion(true) }
   else if(C.defaultArea && AR[C.defaultArea]) setArea(C.defaultArea, false);
   ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('input', function(){ fieldErr(n, false) }) });
   form.elements.consent.addEventListener('change', function(){ $('#f-consent').classList.remove('bad') });
@@ -418,6 +420,12 @@
       if(ag.photo){ av.style.backgroundImage = 'url("'+ag.photo+'")'; av.textContent = '' }
       else { av.style.backgroundImage = ''; av.textContent = ag.name.split(' ').map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase() }
     }
+    // tulemuse tekst müügiplaani järgi
+    var hot = /^(kohe|0-3 kuud)$/.test(pick('timing').v);
+    $('#resh').textContent = hot ? 'Valmis müüma? Paneme hinna paika' : 'Kas tahad täpsemat hinda?';
+    $('#resp').textContent = hot
+      ? 'Jäta oma kontakt ja maakler võtab sinuga ühendust. Ta ütleb, mis hinnaga sinu kodu müüki panna ja kui kiiresti see müüa võib.'
+      : 'Esialgne hind põhineb piirkonna keskmistel. Maakler võrdleb sinu kodu sarnaste tehingutega ja saadab sulle täpse hinnangu.';
     revealPrice();
     logEstimate();
   }
@@ -467,7 +475,7 @@
       $('#stepno').textContent = 'Samm '+n+'/4'; $('#steplbl').textContent = labels[n-1];
       $$('.prog i').forEach(function(i, k){ i.classList.toggle('on', k < n) });
       $('#back').hidden = n===1;
-      $('#next').textContent = n===3 ? 'Näita hinda' : n===4 ? 'Saada mulle täpne hinnang' : 'Edasi';
+      $('#next').textContent = n===3 ? 'Näita hinda' : n===4 ? ctaText() : 'Edasi';
     }
     if(n < 4) $('#planprice').classList.remove('on');
     $('#err').textContent = '';
@@ -476,7 +484,11 @@
     if(form.getBoundingClientRect().top < 0) form.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
     track('step', n);
   }
+  function ctaText(){ var t = pick('timing'); return t && /^(kohe|0-3 kuud)$/.test(t.v) ? 'Võtke minuga ühendust' : 'Saada mulle täpne hinnang' }
   $('#back').addEventListener('click', function(){ show(step-1) });
+  // mõõdame, kas inimene alustab kontaktivormi täitmist
+  var fstart = false;
+  ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('focus', function(){ if(!fstart && step===4){ fstart = true; if(consented && window.gtag) gtag('event','calc_form_start') } }) });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -486,8 +498,10 @@
     if(step<4) return show(step+1);
     var bad = [];
     if(!val('name')){ fieldErr('name', true); bad.push('name') }
-    if(val('phone').replace(/\D/g,'').length < 7){ fieldErr('phone', true); bad.push('phone') }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))){ fieldErr('email', true); bad.push('email') }
+    var phOk = val('phone').replace(/\D/g,'').length >= 7, emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
+    if(val('phone') && !phOk){ fieldErr('phone', true); bad.push('phone') }
+    if(val('email') && !emOk){ fieldErr('email', true); bad.push('email') }
+    if(!val('phone') && !val('email')){ fieldErr('phone', true); bad.push('phone') }
     if(!form.elements.consent.checked){ $('#f-consent').classList.add('bad'); bad.push('consent') }
     if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi nõusolek, et maakler saaks sinuga ühendust võtta.' : ''; form.elements[bad[0]].focus(); return }
     if(val('company')) return show(5); // spämmirobot
@@ -524,7 +538,7 @@
         $('#err').innerHTML = 'Päringut ei õnnestunud saata. Proovi uuesti või helista <a></a>.';
         var a = $('#err a'); a.href = telHref; a.textContent = C.phone;
       })
-      .then(function(){ btn.disabled = false; if(step===4) btn.textContent = 'Saada mulle täpne hinnang' });
+      .then(function(){ btn.disabled = false; if(step===4) btn.textContent = ctaText() });
   });
 
   drawPlan();

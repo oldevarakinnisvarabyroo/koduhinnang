@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612030925">
-<script src="config.js?v=202612030925"></script>
+<link rel="stylesheet" href="style.css?v=202612052130">
+<script src="config.js?v=202612052130"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -27,7 +27,7 @@
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1D3B8F"/><path d="M8 8h16v16H8z" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 8v9h8" fill="none" stroke="#fff" stroke-width="2"/></svg>
 <span><b class="brandname">Koduhinnang</b><small><span class="company">OldeVara</span> hindamisteenus</small></span>
 </a>
-<nav><a href="#kuidas">Kuidas see töötab</a><a href="#kkk">Küsimused</a><a class="tel" href="tel:+3726601818">+372 660 1818</a></nav>
+<nav><a href="/hinnad/">Hinnad piirkonniti</a><a href="#kuidas">Kuidas see töötab</a><a href="#kkk">Küsimused</a><a class="tel" href="tel:+3726601818">+372 660 1818</a></nav>
 </div></header>
 
 <main>
@@ -120,15 +120,21 @@
 </div>
 
 <div class="step" data-step="4">
-<h2 class="res-h" tabindex="-1">Saa täpne hinnang tasuta</h2>
+<h2 class="res-h" id="resh" tabindex="-1">Saa täpne hinnang tasuta</h2>
 <p class="res-sum" id="sum"></p>
 <p class="conf" id="conf" hidden><span class="conf-dot" aria-hidden="true"></span><span id="conftext"></span></p>
 <div class="buyers" id="buyers" hidden><b id="bcount"></b><span id="btext"></span></div>
 <div class="agent" id="agent" hidden><div class="av" id="agav"></div><div><small>Sinu piirkonna maakler</small><b id="agname"></b><span id="agtitle"></span></div></div>
-<p class="res-p">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
+<p class="res-p" id="resp">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
+<ul class="gets" aria-label="Mida saad">
+<li>Sarnased müügid sinu piirkonnast</li>
+<li>Hind, mis arvestab ka remonti, vaadet ja asukohta</li>
+<li>Tasuta ja ilma kohustuseta</li>
+</ul>
+<p class="either">Piisab telefonist või e-postist.</p>
 <label class="f" id="f-name"><span class="l">Nimi</span><span class="in"><input name="name" autocomplete="name" aria-describedby="e-name"></span><span class="ferr" id="e-name" hidden>Sisesta oma nimi.</span></label>
-<label class="f" id="f-phone"><span class="l">Telefon</span><span class="in"><input name="phone" type="tel" autocomplete="tel" placeholder="+372 5xx xxxx" aria-describedby="e-phone"></span><span class="ferr" id="e-phone" hidden>Sisesta telefoninumber, et maakler saaks sinuga ühendust võtta.</span></label>
-<label class="f" id="f-email"><span class="l">E-post</span><span class="in"><input name="email" type="email" autocomplete="email" aria-describedby="e-email"></span><span class="ferr" id="e-email" hidden>Sisesta e-posti aadress, sinna saadame täpse hinnangu.</span></label>
+<label class="f" id="f-phone"><span class="l">Telefon</span><span class="in"><input name="phone" type="tel" autocomplete="tel" placeholder="+372 5xx xxxx" aria-describedby="e-phone"></span><span class="ferr" id="e-phone" hidden>Sisesta telefoninumber või e-post, et maakler saaks sinuga ühendust võtta.</span></label>
+<label class="f" id="f-email"><span class="l">E-post</span><span class="in"><input name="email" type="email" autocomplete="email" aria-describedby="e-email"></span><span class="ferr" id="e-email" hidden>Kontrolli e-posti aadressi, nt nimi@gmail.com.</span></label>
 <label class="hp" aria-hidden="true">Jäta tühjaks<input name="company" tabindex="-1" autocomplete="off"></label>
 <label class="consent" id="f-consent"><input type="checkbox" name="consent"><span>Nõustun, et <span class="legal">OldeVara Kinnisvarabüroo OÜ</span> maakler võtab minuga hinnangu andmiseks ühendust ja töötleb minu andmeid <a href="privaatsus.html" target="_blank">privaatsuspoliitika</a> järgi.</span></label>
 </div>
@@ -229,12 +235,12 @@
 
 <footer><div class="wrap">
 <div><b class="brandname">Koduhinnang</b> on <span class="legal">OldeVara Kinnisvarabüroo OÜ</span> teenus, registrikood <span class="reg">17102064</span><br><span class="addr">Kadaka tee 133, 12915 Tallinn</span></div>
-<div><a href="privaatsus.html">Privaatsuspoliitika</a> &nbsp; <a href="#" id="cookieopen">Küpsiste seaded</a><br><a class="tel" href="tel:+3726601818">+372 660 1818</a> &nbsp; <a class="mail" href="mailto:info@koduhinnang.ee">info@koduhinnang.ee</a></div>
+<div><a href="privaatsus.html">Privaatsuspoliitika</a> &nbsp; <a href="#" id="cookieopen">Küpsiste seaded</a> &nbsp; <a href="/hinnad/">Kinnisvara hinnad piirkonniti</a><br><a class="tel" href="tel:+3726601818">+372 660 1818</a> &nbsp; <a class="mail" href="mailto:info@koduhinnang.ee">info@koduhinnang.ee</a></div>
 </div></footer>
 
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612030925"></script>
+<script src="app.js?v=202612052130"></script>
 </body>
 </html>
