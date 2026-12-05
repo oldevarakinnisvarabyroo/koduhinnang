@@ -39,3 +39,9 @@ Kui soovid päringuid Google Sheetsi, CRM-i või SMS-iga maaklerile, kasuta Form
 
 ## NB: vahemälu
 Pärast `style.css`, `app.js` või `config.js` muutmist suurenda failides `index.html` ja `privaatsus.html` linkide lõpus olevat `?v=` numbrit, muidu näevad külastajad vana versiooni.
+
+## Piirkondade hinnalehed (/hinnad/)
+- 385 staatilist lehte (maakonnad, vallad/linnad, linnaosad, asulad) genereeritakse `config.js` andmetest skriptiga `node tools/build-hinnad.js`.
+- GitHub Action `.github/workflows/hinnalehed.yml` käivitab selle automaatselt, kui `config.js` muutub. Käsitsi: käivita skript ja pushi `hinnad/` ning `sitemap.xml`.
+- Iga lehe nupp avab kalkulaatori: `/?asula=KOOD#hinda` või `/?piirkond=KOOD#hinda`.
+- Google Search Console: omand kinnitatud failiga `google7efccb53931d2341.html` (ära kustuta), sitemap esitatud 05.12.2026.

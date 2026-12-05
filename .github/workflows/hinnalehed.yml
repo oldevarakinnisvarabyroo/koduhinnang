@@ -1,0 +1,20 @@
+name: Hinnalehed
+on:
+  push:
+    branches: [main]
+    paths: ['config.js', 'tools/build-hinnad.js']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/build-hinnad.js
+      - run: |
+          git config user.name "hinnalehed-bot"
+          git config user.email "noreply@github.com"
+          git add -A hinnad sitemap.xml
+          git diff --cached --quiet || (git commit -m "Hinnalehed uuendatud config.js järgi" && git push)
