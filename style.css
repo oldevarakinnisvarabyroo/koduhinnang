@@ -265,3 +265,4 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .gets li{position:relative;padding-left:26px;line-height:1.4}
 .gets li::before{content:"";position:absolute;left:4px;top:4px;width:10px;height:6px;border-left:2.4px solid var(--ok);border-bottom:2.4px solid var(--ok);transform:rotate(-45deg)}
 .either{font-size:14px;color:var(--muted);margin:0 0 10px}
+.offer{margin:0 0 14px}

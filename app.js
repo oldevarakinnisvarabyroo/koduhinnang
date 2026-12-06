@@ -27,6 +27,7 @@
       if(window.gtag) gtag('event','generate_lead',{currency:'EUR',value:1});
       if(window.clarity) clarity('event','lead');
     } else if(kind==='step' && window.gtag) gtag('event','calc_step_'+v);
+    else if(kind==='offer' && window.gtag) gtag('event','calc_offer_switch');
   }
   function loadTracking(){
     if(consented) return; consented = true;
@@ -420,12 +421,10 @@
       if(ag.photo){ av.style.backgroundImage = 'url("'+ag.photo+'")'; av.textContent = '' }
       else { av.style.backgroundImage = ''; av.textContent = ag.name.split(' ').map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase() }
     }
-    // tulemuse tekst müügiplaani järgi
+    // pakkumine müügiplaani järgi: kiirele müüjale kodukülastus, uudishimulikule hinnang e-postile
     var hot = /^(kohe|0-3 kuud)$/.test(pick('timing').v);
-    $('#resh').textContent = hot ? 'Valmis müüma? Paneme hinna paika' : 'Kas tahad täpsemat hinda?';
-    $('#resp').textContent = hot
-      ? 'Jäta oma kontakt ja maakler võtab sinuga ühendust. Ta ütleb, mis hinnaga sinu kodu müüki panna ja kui kiiresti see müüa võib.'
-      : 'Esialgne hind põhineb piirkonna keskmistel. Maakler võrdleb sinu kodu sarnaste tehingutega ja saadab sulle täpse hinnangu.';
+    if(!offerTouched) $$('[data-group="offer"] button').forEach(function(b){ b.setAttribute('aria-pressed', (b.dataset.v==='kylastus') === hot ? 'true' : 'false') });
+    offerUI();
     revealPrice();
     logEstimate();
   }
@@ -484,7 +483,23 @@
     if(form.getBoundingClientRect().top < 0) form.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
     track('step', n);
   }
-  function ctaText(){ var t = pick('timing'); return t && /^(kohe|0-3 kuud)$/.test(t.v) ? 'Võtke minuga ühendust' : 'Saada mulle täpne hinnang' }
+  var offerTouched = false;
+  function isVisit(){ var o = pick('offer'); return !o || o.v === 'kylastus' }
+  function ctaText(){ return isVisit() ? 'Soovin tasuta kodukülastust' : 'Saada mulle e-postile' }
+  function offerUI(){
+    var v = isVisit(), land = isLand();
+    $('#resh').textContent = v ? (land ? 'Maakler vaatab krundi tasuta üle' : 'Tasuta kodukülastus') : 'Saada mulle täpsem hinnang';
+    $('#resp').textContent = v
+      ? 'Maakler tuleb kohale, vaatab ' + (land ? 'krundi' : 'kodu') + ' üle ja ütleb, mis hinnaga seda müüa tasub. Aja lepime kokku sulle sobivalt. Kohustusi see ei too.'
+      : 'Saadame sulle e-postile täpsema hinnangu koos viimaste müügitehingutega sinu piirkonnas. Ilma kohustuseta.';
+    $('#l-phone').textContent = v ? 'Telefon' : 'Telefon (valikuline)';
+    $('#l-email').textContent = v ? 'E-post (valikuline)' : 'E-post';
+    $('#either').hidden = true;
+    var fp = $('#f-phone'), fe = $('#f-email');
+    if(v) fp.parentNode.insertBefore(fp, fe); else fe.parentNode.insertBefore(fe, fp);
+    if(step===4) $('#next').textContent = ctaText();
+  }
+  $('[data-group="offer"]').addEventListener('click', function(){ offerTouched = true; fieldErr('phone', false); fieldErr('email', false); offerUI(); track('offer') });
   $('#back').addEventListener('click', function(){ show(step-1) });
   // mõõdame, kas inimene alustab kontaktivormi täitmist
   var fstart = false;
@@ -499,21 +514,21 @@
     var bad = [];
     if(!val('name')){ fieldErr('name', true); bad.push('name') }
     var phOk = val('phone').replace(/\D/g,'').length >= 7, emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
-    if(val('phone') && !phOk){ fieldErr('phone', true); bad.push('phone') }
-    if(val('email') && !emOk){ fieldErr('email', true); bad.push('email') }
-    if(!val('phone') && !val('email')){ fieldErr('phone', true); bad.push('phone') }
+    var visit = isVisit();
+    if((visit || val('phone')) && !phOk){ fieldErr('phone', true); bad.push('phone') }
+    if((!visit || val('email')) && !emOk){ fieldErr('email', true); bad.push('email') }
     if(!form.elements.consent.checked){ $('#f-consent').classList.add('bad'); bad.push('consent') }
     if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi nõusolek, et maakler saaks sinuga ühendust võtta.' : ''; form.elements[bad[0]].focus(); return }
     if(val('company')) return show(5); // spämmirobot
     var timing = pick('timing').v;
     var prio = timing==='kohe' ? 'KOHE MÜÜKI' : timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
     var lead = {
-      _subject: '[' + prio + '] Uus müüja: ' + val('name') + ', ' + est.region,
+      _subject: '[' + prio + '] ' + (isVisit() ? 'Kodukülastus' : 'Hinnang e-postile') + ': ' + val('name') + ', ' + est.region,
       prioriteet: prio,
       nimi: val('name'), telefon: val('phone'), email: val('email'),
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
       pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
-      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: val('notes'),
+      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: ' + (isVisit() ? 'TASUTA KODUKÜLASTUS' : 'täpsem hinnang e-postile') + (val('notes') ? '. ' + val('notes') : ''),
       hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €' + (est.conf ? ' (' + est.conf + ')' : ''),
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
@@ -530,7 +545,9 @@
       .then(function(r){ if(!gas && !r.ok) throw new Error(r.status) })
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
-        $('#donetxt').textContent = (est.agent || 'Sinu piirkonna maakler') + ' võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ' ja annab täpse hinnangu koos sarnaste tehingutega.';
+        $('#donetxt').textContent = isVisit()
+          ? 'Maakler võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
+          : 'Saadame täpsema hinnangu sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })
