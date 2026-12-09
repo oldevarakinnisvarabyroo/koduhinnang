@@ -20,21 +20,28 @@
 
   // ---------- küpsised ja analüütika ----------
   var consented = false;
+  // GA4 töötab Google'i nõusolekurežiimis (Consent Mode v2): ilma nõusolekuta saadab ainult küpsisevabu anonüümseid signaale
   function track(kind, v){
-    if(!consented) return;
     if(kind==='lead'){
-      if(window.fbq) fbq('track','Lead');
       if(window.gtag) gtag('event','generate_lead',{currency:'EUR',value:1});
-      if(window.clarity) clarity('event','lead');
+      if(consented && window.fbq) fbq('track','Lead');
+      if(consented && window.clarity) clarity('event','lead');
     } else if(kind==='step' && window.gtag) gtag('event','calc_step_'+v);
     else if(kind==='offer' && window.gtag) gtag('event','calc_offer_switch');
   }
+  var savedChoice = null;
+  try { savedChoice = localStorage.getItem('lp_cookie') } catch(e){}
+  if(C.ga4Id){
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+    var G = savedChoice==='yes' ? 'granted' : 'denied';
+    gtag('consent','default',{ad_storage:G, analytics_storage:G, ad_user_data:G, ad_personalization:G, wait_for_update:500});
+    gtag('set','ads_data_redaction',true);
+    var gs=document.createElement('script'); gs.async=true; gs.src='https://www.googletagmanager.com/gtag/js?id='+C.ga4Id; document.head.appendChild(gs);
+    gtag('js',new Date()); gtag('config',C.ga4Id);
+  }
   function loadTracking(){
     if(consented) return; consented = true;
-    if(C.ga4Id){
-      var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+C.ga4Id; document.head.appendChild(s);
-      window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag('js',new Date()); gtag('config',C.ga4Id);
-    }
+    if(window.gtag) gtag('consent','update',{ad_storage:'granted', analytics_storage:'granted', ad_user_data:'granted', ad_personalization:'granted'});
     if(C.metaPixelId){
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init',C.metaPixelId); fbq('track','PageView');
@@ -506,7 +513,7 @@
   $('#back').addEventListener('click', function(){ show(step-1) });
   // mõõdame, kas inimene alustab kontaktivormi täitmist
   var fstart = false;
-  ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('focus', function(){ if(!fstart && step===4){ fstart = true; if(consented && window.gtag) gtag('event','calc_form_start') } }) });
+  ['name','phone','email'].forEach(function(n){ form.elements[n].addEventListener('focus', function(){ if(!fstart && step===4){ fstart = true; if(window.gtag) gtag('event','calc_form_start') } }) });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -566,9 +573,9 @@
 
   // telefonikõnede mõõtmine: iga tel:-lingi klõps
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="tel:"]'); if(!a || !consented) return;
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]'); if(!a) return;
     if(window.gtag) gtag('event','phone_click',{calc_step: step});
-    if(window.clarity) clarity('event','phone_click');
+    if(consented && window.clarity) clarity('event','phone_click');
   });
 
   // mobiili alumine nupp peitub, kui vorm on nähtaval
