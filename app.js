@@ -399,7 +399,8 @@
     var sp = land ? 0.2 : 0.08;
     var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
     var Ag = C.agents || {}, ag = Ag[a.c] || Ag[a.p] || Ag[a.mk] || Ag['default'] || {};
-    est = {low:r(raw*(1-sp)), high:r(raw*(1+sp)), region:regName, buyers:nb, agent:ag.name||''};
+    var wsp = land ? 0.3 : 0.18, r5 = function(n){return Math.round(n/5000)*5000}; // avalik lai vahemik; täpne (sp) alles pärast kontakti
+    est = {low:r(raw*(1-sp)), high:r(raw*(1+sp)), wlow:r5(raw*(1-wsp)), whigh:r5(raw*(1+wsp)), region:regName, buyers:nb, agent:ag.name||''};
     $('#sum').textContent = land
       ? 'Elamukrunt, ' + (val('address') || regName) + ', ' + val('area') + ' m², detailplaneering: ' + pick('dp').t.toLowerCase()
       : pick('type').t + ', ' + (val('address') || regName) + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
@@ -449,11 +450,13 @@
   function revealPrice(){
     var el = $('#price'), pp = $('#planprice');
     pp.classList.add('on');
-    var done = function(){ el.textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €' };
+    var wl = est.wlow, wh = est.whigh;
+    $('#wide').textContent = fmt(wl) + ' – ' + fmt(wh) + ' €';
+    var done = function(){ el.textContent = fmt(wl) + ' – ' + fmt(wh) + ' €' };
     if(reduce) return done();
     var t0 = null, dur = 750;
     function f(t){ if(!t0) t0 = t; var p = Math.min(1, (t-t0)/dur), e = 1 - Math.pow(1-p, 3);
-      el.textContent = fmt(Math.round(est.low*e/1000)*1000) + ' – ' + fmt(Math.round(est.high*e/1000)*1000) + ' €';
+      el.textContent = fmt(Math.round(wl*e/1000)*1000) + ' – ' + fmt(Math.round(wh*e/1000)*1000) + ' €';
       if(p < 1) requestAnimationFrame(f); else done() }
     requestAnimationFrame(f);
   }
@@ -488,10 +491,10 @@
   function ctaText(){ return isVisit() ? 'Soovin tasuta kodukülastust' : 'Saada mulle e-postile' }
   function offerUI(){
     var v = isVisit(), land = isLand();
-    $('#resh').textContent = v ? (land ? 'Maakler vaatab krundi tasuta üle' : 'Tasuta kodukülastus') : 'Saada mulle täpsem hinnang';
+    $('#resh').textContent = v ? (land ? 'Saa täpne hind: maakler vaatab krundi tasuta üle' : 'Saa täpne hind: tasuta kodukülastus') : 'Saa täpne hind e-postile';
     $('#resp').textContent = v
       ? 'Maakler tuleb kohale, vaatab ' + (land ? 'krundi' : 'kodu') + ' üle ja ütleb, mis hinnaga seda müüa tasub. Aja lepime kokku sulle sobivalt. Kohustusi see ei too.'
-      : 'Saadame sulle e-postile täpsema hinnangu koos viimaste müügitehingutega sinu piirkonnas. Ilma kohustuseta.';
+      : 'Näitame täpset hinda kohe pärast saatmist ja saadame e-postile ka viimased müügitehingud sinu piirkonnas. Ilma kohustuseta.';
     $('#l-phone').textContent = v ? 'Telefon' : 'Telefon (valikuline)';
     $('#l-email').textContent = v ? 'E-post (valikuline)' : 'E-post';
     $('#either').hidden = true;
@@ -545,6 +548,7 @@
       .then(function(r){ if(!gas && !r.ok) throw new Error(r.status) })
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
+        $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
         $('#donetxt').textContent = isVisit()
           ? 'Maakler võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
           : 'Saadame täpsema hinnangu sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
@@ -559,6 +563,13 @@
   });
 
   drawPlan();
+
+  // telefonikõnede mõõtmine: iga tel:-lingi klõps
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]'); if(!a || !consented) return;
+    if(window.gtag) gtag('event','phone_click',{calc_step: step});
+    if(window.clarity) clarity('event','phone_click');
+  });
 
   // mobiili alumine nupp peitub, kui vorm on nähtaval
   var mcta = $('#mcta');

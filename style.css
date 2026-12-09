@@ -266,3 +266,16 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .gets li::before{content:"";position:absolute;left:4px;top:4px;width:10px;height:6px;border-left:2.4px solid var(--ok);border-bottom:2.4px solid var(--ok);transform:rotate(-45deg)}
 .either{font-size:14px;color:var(--muted);margin:0 0 10px}
 .offer{margin:0 0 14px}
+
+/* lukus täpne hind (9.12) */
+.lock{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 16px;border:1.5px dashed var(--blue);border-radius:var(--r-md);margin:0 0 16px;background:#fff}
+.lock small{display:block;font-size:13px;color:var(--muted)}
+.lock b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;line-height:1.25}
+.lock-r b{color:var(--blue);filter:blur(1.5px);letter-spacing:.04em;user-select:none}
+.lock p{grid-column:1/-1;margin:0;font-size:14px;line-height:1.4}
+.callnow{font-size:15px;margin:0 0 12px}
+.callnow a{font-weight:700;color:var(--blue)}
+.done-price{margin:0 0 14px}
+.done-price small{display:block;font-size:14px;color:var(--muted)}
+.done-price strong{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 4px}
+@media (max-width:420px){.lock{grid-template-columns:1fr}}
