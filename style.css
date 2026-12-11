@@ -272,6 +272,7 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .lock small{display:block;font-size:13px;color:var(--muted)}
 .lock b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;line-height:1.25}
 .lock-r b{color:var(--blue);filter:blur(1.5px);letter-spacing:.04em;user-select:none}
+.lock-r{grid-column:1/-1}
 .lock p{grid-column:1/-1;margin:0;font-size:14px;line-height:1.4}
 .callnow{font-size:15px;margin:0 0 12px}
 .callnow a{font-weight:700;color:var(--blue)}

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kui palju su kodu maksab? Tasuta hinnang 60 sekundiga | Koduhinnang</title>
-<meta name="description" content="Vasta 4 küsimusele ja näe kohe oma korteri, maja või krundi esialgset hinda. Täpse hinnangu annab piirkonna maakler, tasuta ja ilma kohustuseta.">
+<title>Kui palju su kodu maksab? Tasuta kodu hinnang | Koduhinnang</title>
+<meta name="description" content="Vasta 4 küsimusele ja saa oma korteri, maja või krundi hinnang Maa-ameti tehingute põhjal. Tasuta ja ilma kohustuseta.">
 <meta name="theme-color" content="#1D3B8F">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://koduhinnang.ee/">
 <link rel="canonical" href="https://koduhinnang.ee/">
 <meta property="og:title" content="Kui palju su kodu täna maksab?">
-<meta property="og:description" content="Tasuta kodu hinnakalkulaator. Esialgne hind kohe, täpne hinnang piirkonna maaklerilt.">
+<meta property="og:description" content="Tasuta kodu hinnang Maa-ameti tehingute põhjal. Täpsustab piirkonna maakler.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612091400">
-<script src="config.js?v=202612091400"></script>
+<link rel="stylesheet" href="style.css?v=202612111000">
+<script src="config.js?v=202612111000"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -33,11 +33,11 @@
 <main>
 <section class="wrap hero">
 <div class="hero-l">
-<p class="kicker">Tasuta hinnang, valmis umbes minutiga</p>
+<p class="kicker">Tasuta hinnang, vastad 4 küsimusele</p>
 <h1>Kui palju su kodu täna maksab?</h1>
-<p class="lead">Näed esialgset hinnavahemikku kohe. Seejärel võrdleb sinu piirkonna maakler seda tegelike tehingutega ja ütleb, mis hinnaga ja kui kiiresti sinu kodu müüa saab.</p>
+<p class="lead">Vasta neljale küsimusele ja saa oma kodu hinnang Maa-ameti tehingute põhjal. Soovi korral võrdleb sinu piirkonna maakler seda tegelike tehingutega ja ütleb, mis hinnaga ja kui kiiresti sinu kodu müüa saab.</p>
 <ul class="checks">
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Esialgne hind põhineb Maa-ameti tehingustatistikal</span></li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Hinnang põhineb Maa-ameti tehingustatistikal</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Täpse hinnangu teeb maakler, kes ise sinu piirkonnas müüb</span></li>
 <li class="cbrow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3B8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Võtame sinuga ühendust <span class="cb">1 tööpäeva</span> jooksul</span></li>
 </ul>
@@ -49,7 +49,7 @@
 <div class="plan" aria-hidden="true">
 <svg id="plansvg" viewBox="0 0 520 212" preserveAspectRatio="xMidYMid meet"></svg>
 <div class="plan-cap" id="plancap"></div>
-<div class="plan-price" id="planprice"><small>Esialgne hinnavahemik</small><strong id="price">–</strong></div>
+<div class="plan-price" id="planprice"><small>Sinu kodu hinnang</small><strong id="price">on valmis</strong></div>
 </div>
 
 <div class="body">
@@ -123,19 +123,20 @@
 <h2 class="res-h" id="resh" tabindex="-1">Saa täpne hinnang tasuta</h2>
 <p class="res-sum" id="sum"></p>
 <p class="conf" id="conf" hidden><span class="conf-dot" aria-hidden="true"></span><span id="conftext"></span></p>
-<div class="lock" id="lock"><div><small>Esialgne vahemik</small><b id="wide">–</b></div><div class="lock-r"><small>Täpne hind</small><b aria-label="peidetud">●●● ●●● €</b></div><p>Täpse hinna ja sarnased müügid sinu piirkonnast saadame sulle pärast kontaktandmete sisestamist.</p></div>
+<div class="lock" id="lock"><div class="lock-r"><small>Sinu kodu hinnavahemik</small><b aria-label="peidetud">●●● ●●● – ●●● ●●● €</b></div><p>Sisesta oma kontakt ja näed hinnavahemikku kohe siin ekraanil.</p></div>
 <div class="buyers" id="buyers" hidden><b id="bcount"></b><span id="btext"></span></div>
 <div class="agent" id="agent" hidden><div class="av" id="agav"></div><div><small>Sinu piirkonna maakler</small><b id="agname"></b><span id="agtitle"></span></div></div>
 <p class="res-p" id="resp">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
 <ul class="gets" aria-label="Mida saad">
-<li>Täpne hind ja sarnased müügid sinu piirkonnast</li>
+<li>Hinnavahemik kohe pärast saatmist</li>
+<li>Sarnased müügid sinu piirkonnast</li>
 <li>Hind, mis arvestab ka remonti, vaadet ja asukohta</li>
 <li>Tasuta ja ilma kohustuseta</li>
 </ul>
-<div class="f offer"><span class="l" id="l-offer">Mida soovid?</span>
+<div class="f offer"><span class="l" id="l-offer">Mida soovid lisaks?</span>
 <div class="chips" data-group="offer" role="group" aria-labelledby="l-offer">
 <button type="button" class="chip" data-v="kylastus" aria-pressed="true">Tasuta kodukülastus</button>
-<button type="button" class="chip" data-v="epost" aria-pressed="false">Täpsem hinnang e-postile</button>
+<button type="button" class="chip" data-v="epost" aria-pressed="false">Sarnased müügid e-postile</button>
 </div></div>
 <p class="either" id="either">Piisab telefonist või e-postist.</p>
 <label class="f" id="f-name"><span class="l">Nimi</span><span class="in"><input name="name" autocomplete="name" aria-describedby="e-name"></span><span class="ferr" id="e-name" hidden>Sisesta oma nimi.</span></label>
@@ -149,7 +150,7 @@
 <div class="step" data-step="5">
 <div class="done-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
 <h2 id="thanks" tabindex="-1">Aitäh!</h2>
-<div class="done-price" id="doneprice" hidden><small>Sinu kodu täpsem kalkulaatori hinnang</small><strong id="exact"></strong></div>
+<div class="done-price" id="doneprice" hidden><small>Sinu kodu hinnavahemik</small><strong id="exact"></strong></div>
 <p id="donetxt" style="color:var(--muted);margin-bottom:14px"></p>
 <p style="color:var(--muted)">Kui soovid kohe rääkida, helista <a class="tel" href="tel:+3726601818">+372 660 1818</a>.</p>
 </div>
@@ -214,7 +215,7 @@
 <section class="sec tint" id="kuidas"><div class="wrap">
 <h2>Kuidas see töötab</h2>
 <div class="how">
-<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Aadress, suurus ja seisukord. Vorm võtab paar minutit ja esialgse hinnavahemiku näed kohe ekraanil.</p></div>
+<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Aadress, suurus ja seisukord. Vorm võtab paar minutit ja hinnavahemiku näed kohe pärast kontaktandmete sisestamist.</p></div>
 <div><p class="n">2</p><h3>Maakler võrdleb tehingutega</h3><p>Piirkonna maakler vaatab üle sarnased müügid ja võtab sinuga ühendust täpse hinnaga.</p></div>
 <div><p class="n">3</p><h3>Sina otsustad</h3><p>Hinnang ei kohusta sind millekski ja müügisurvet ei ole, ainult konkreetsed vastused sinu küsimustele. Sobib ka siis, kui sa veel müüki ei plaani.</p></div>
 </div>
@@ -225,6 +226,7 @@
 <div class="faq">
 <details><summary>Kes on Koduhinnang taga?</summary><p><span class="brandname">Koduhinnang</span> on kinnisvarabüroo <span class="company">OldeVara</span> tasuta hindamisteenus. Esialgse vahemiku arvutab kalkulaator, täpse hinnangu annab meie maakler.</p></details>
 <details><summary>Kust hinnangu andmed tulevad?</summary><p>Esialgne vahemik põhineb Maa-ameti avalikul tehingustatistikal sinu piirkonnas. Täpse hinnangu annab maakler sarnaste hiljutiste müükide põhjal.</p></details>
+<details><summary>Miks küsite enne hinda kontakti?</summary><p>Et maakler saaks hinnangut vajadusel täpsustada ja saata sulle sarnased müügid sinu piirkonnast. Hinnavahemikku näed kohe pärast saatmist. Kohustusi see ei too ja sinu andmeid ei anta kellelegi teisele.</p></details>
 <details><summary>Kas see maksab midagi?</summary><p>Ei. Hinnang on tasuta ega kohusta sind maakleriteenust tellima.</p></details>
 <details><summary>Kui täpne see hinnang on?</summary><p>Kalkulaator kasutab Maa- ja Ruumiameti viimase 12 kuu päris tehinguid sinu külas, linnas või asumis ning arvestab pinda, ehitusaastat ja seisukorda. Tulemuse juures näed, mitu tehingut hinnangu taga on. Mida rohkem tehinguid, seda täpsem hinnang. Kalkulaator ei näe sinu kodu remonti, planeeringut, vaadet ega krundi eripärasid. Need võivad hinda muuta kümneid tuhandeid eurosid, seepärast annab täpse hinnangu maakler.</p></details>
 <details><summary>Miks online-hinnang on ainult vahemik?</summary><p>Kaks sama suurt korterit samas majas võivad erineda kümneid tuhandeid eurosid remondi, korruse ja vaate tõttu. Seda näeb ainult inimene, kes kodu oma silmaga vaatab.</p></details>
@@ -249,6 +251,6 @@
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612091400"></script>
+<script src="app.js?v=202612111000"></script>
 </body>
 </html>

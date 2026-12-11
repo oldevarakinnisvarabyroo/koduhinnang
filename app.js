@@ -457,15 +457,7 @@
   function revealPrice(){
     var el = $('#price'), pp = $('#planprice');
     pp.classList.add('on');
-    var wl = est.wlow, wh = est.whigh;
-    $('#wide').textContent = fmt(wl) + ' – ' + fmt(wh) + ' €';
-    var done = function(){ el.textContent = fmt(wl) + ' – ' + fmt(wh) + ' €' };
-    if(reduce) return done();
-    var t0 = null, dur = 750;
-    function f(t){ if(!t0) t0 = t; var p = Math.min(1, (t-t0)/dur), e = 1 - Math.pow(1-p, 3);
-      el.textContent = fmt(Math.round(wl*e/1000)*1000) + ' – ' + fmt(Math.round(wh*e/1000)*1000) + ' €';
-      if(p < 1) requestAnimationFrame(f); else done() }
-    requestAnimationFrame(f);
+    el.textContent = 'on valmis'; // hinda enne kontakti ei näidata (11.12)
   }
 
   function fieldErr(n, on){
@@ -484,7 +476,7 @@
       $('#stepno').textContent = 'Samm '+n+'/4'; $('#steplbl').textContent = labels[n-1];
       $$('.prog i').forEach(function(i, k){ i.classList.toggle('on', k < n) });
       $('#back').hidden = n===1;
-      $('#next').textContent = n===3 ? 'Näita hinda' : n===4 ? ctaText() : 'Edasi';
+      $('#next').textContent = n===3 ? 'Arvuta hinnang' : n===4 ? ctaText() : 'Edasi';
     }
     if(n < 4) $('#planprice').classList.remove('on');
     $('#err').textContent = '';
@@ -495,13 +487,13 @@
   }
   var offerTouched = false;
   function isVisit(){ var o = pick('offer'); return !o || o.v === 'kylastus' }
-  function ctaText(){ return isVisit() ? 'Soovin tasuta kodukülastust' : 'Saada mulle e-postile' }
+  function ctaText(){ return 'Näita minu hinnangut' }
   function offerUI(){
     var v = isVisit(), land = isLand();
-    $('#resh').textContent = v ? (land ? 'Saa täpne hind: maakler vaatab krundi tasuta üle' : 'Saa täpne hind: tasuta kodukülastus') : 'Saa täpne hind e-postile';
+    $('#resh').textContent = 'Sinu hinnang on valmis';
     $('#resp').textContent = v
-      ? 'Maakler tuleb kohale, vaatab ' + (land ? 'krundi' : 'kodu') + ' üle ja ütleb, mis hinnaga seda müüa tasub. Aja lepime kokku sulle sobivalt. Kohustusi see ei too.'
-      : 'Näitame täpset hinda kohe pärast saatmist ja saadame e-postile ka viimased müügitehingud sinu piirkonnas. Ilma kohustuseta.';
+      ? 'Hinnavahemikku näed kohe pärast saatmist. Lisaks tuleb maakler soovi korral kohale, vaatab ' + (land ? 'krundi' : 'kodu') + ' üle ja ütleb täpse müügihinna. Kohustusi see ei too.'
+      : 'Hinnavahemikku näed kohe pärast saatmist. Maakler saadab sulle e-postile ka viimased müügitehingud sinu piirkonnas. Ilma kohustuseta.';
     $('#l-phone').textContent = v ? 'Telefon' : 'Telefon (valikuline)';
     $('#l-email').textContent = v ? 'E-post (valikuline)' : 'E-post';
     $('#either').hidden = true;
@@ -533,12 +525,12 @@
     var timing = pick('timing').v;
     var prio = timing==='kohe' ? 'KOHE MÜÜKI' : timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
     var lead = {
-      _subject: '[' + prio + '] ' + (isVisit() ? 'Kodukülastus' : 'Hinnang e-postile') + ': ' + val('name') + ', ' + est.region,
+      _subject: '[' + prio + '] ' + (isVisit() ? 'Kodukülastus' : 'Sarnased müügid e-postile') + ': ' + val('name') + ', ' + est.region,
       prioriteet: prio,
       nimi: val('name'), telefon: val('phone'), email: val('email'),
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
       pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
-      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: ' + (isVisit() ? 'TASUTA KODUKÜLASTUS' : 'täpsem hinnang e-postile') + (val('notes') ? '. ' + val('notes') : ''),
+      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: ' + (isVisit() ? 'TASUTA KODUKÜLASTUS' : 'sarnased müügid e-postile') + (val('notes') ? '. ' + val('notes') : ''),
       hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €' + (est.conf ? ' (' + est.conf + ')' : ''),
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
@@ -558,7 +550,7 @@
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
         $('#donetxt').textContent = isVisit()
           ? 'Maakler võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
-          : 'Saadame täpsema hinnangu sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
+          : 'Maakler saadab sarnased müügid sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })
