@@ -487,13 +487,13 @@
   }
   var offerTouched = false;
   function isVisit(){ var o = pick('offer'); return !o || o.v === 'kylastus' }
-  function ctaText(){ return 'Näita minu hinnangut' }
+  function ctaText(){ return 'Saada mulle hinnang' }
   function offerUI(){
     var v = isVisit(), land = isLand();
-    $('#resh').textContent = 'Sinu hinnang on valmis';
+    $('#resh').textContent = 'Kuhu saadame sinu hinnangu?';
     $('#resp').textContent = v
-      ? 'Hinnavahemik ilmub siia kohe, kui vajutad „Näita minu hinnangut“. Seejärel teeb maakler täpsemad arvutused sarnaste müükide põhjal, saadab need sulle e-postile ja helistab, et leppida kokku tasuta ' + (land ? 'krundi ülevaatus' : 'kodukülastus') + '. Kohustusi see ei too.'
-      : 'Hinnavahemik ilmub siia kohe, kui vajutad „Näita minu hinnangut“. Seejärel teeb maakler täpsemad arvutused sarnaste müükide põhjal ja saadab need sulle e-postile. Kohustusi see ei too.';
+      ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab hinnangu sulle e-postile ja helistab, et leppida kokku tasuta ' + (land ? 'krundi ülevaatus' : 'kodukülastus') + '. Kohustusi see ei too.'
+      : 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal ja saadab hinnangu sulle e-postile. Kohustusi see ei too.';
     $('#l-phone').textContent = 'Telefon';
     $('#l-email').textContent = 'E-post';
     $('#either').hidden = true;
