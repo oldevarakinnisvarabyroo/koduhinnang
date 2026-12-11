@@ -174,7 +174,7 @@ function page(pg){
     '<h1>Kinnisvara hinnad: ' + esc(pg.name) + '</h1>' +
     '<p class="lede">' + esc(intro(pg)) + '</p>' +
     '<div class="pcs">' + cards + '</div>' + thin(pg) + compare(pg) +
-    '<section class="cta"><h2>Mis maksab sinu kodu?</h2><p>Keskmine ruutmeetri hind ei arvesta sinu kodu seisukorda, korrust ega ehitusaastat. Kalkulaator arvestab neid ja näitab esialgse hinnavahemiku umbes minutiga. Täpse hinnangu annab OldeVara maakler tasuta.</p><a class="btn cbtn" href="' + ctaHref(pg) + '">Hinda oma kodu tasuta</a></section>' +
+    '<section class="cta"><h2>Mis maksab sinu kodu?</h2><p>Keskmine ruutmeetri hind ei arvesta sinu kodu seisukorda, korrust ega ehitusaastat. Kalkulaator arvestab neid ja annab sinu kodu hinnavahemiku paari minutiga. Täpse hinnangu annab OldeVara maakler tasuta.</p><a class="btn cbtn" href="' + ctaHref(pg) + '">Hinda oma kodu tasuta</a></section>' +
     linkList(kidsTitle, pg.children) +
     (pg.kind !== 'mk' ? linkList('Lähedal: ' + (pg.parent ? pg.parent.name : ''), sib.slice(0, 40)) : '') +
     '<p class="src">Andmed: Maa- ja Ruumiameti tehingute andmebaas, viimase 12 kuu tehingud (seis ' + SEIS + '). Mediaanhind tähendab, et pooled tehingud on tehtud kallimalt ja pooled odavamalt. Krundi hind on hoonestamata maa tehingute järgi.</p>';
@@ -191,7 +191,7 @@ function page(pg){
 function indexPage(){
   const mks = pages.filter(p => p.kind==='mk').sort((a,b) => a.name.localeCompare(b.name,'et'));
   const body = '<h1>Kinnisvara hinnad piirkonniti</h1><p class="lede">Korterite, majade ja kruntide ruutmeetri hinnad iga maakonna, valla ja suurema asula kohta. Andmed tulevad Maa- ja Ruumiameti tehingute andmebaasist ja hõlmavad viimase 12 kuu müüke.</p>' +
-    '<section class="cta"><h2>Mis maksab sinu kodu?</h2><p>Sisesta aadress ja näe esialgset hinnavahemikku umbes minutiga.</p><a class="btn cbtn" href="/#hinda">Hinda oma kodu tasuta</a></section>' +
+    '<section class="cta"><h2>Mis maksab sinu kodu?</h2><p>Sisesta aadress, vasta neljale küsimusele ja saa oma kodu hinnavahemik.</p><a class="btn cbtn" href="/#hinda">Hinda oma kodu tasuta</a></section>' +
     mks.map(m => '<section class="links"><h2><a href="' + href(m) + '">' + esc(m.name) + '</a></h2><ul>' +
       m.children.slice().sort((a,b) => a.name.localeCompare(b.name,'et')).map(c => '<li><a href="' + href(c) + '">' + esc(c.name) + '</a>' + (c.flat ? '<span>' + nf(c.flat[0]) + ' €/m²</span>' : '') + '</li>').join('') + '</ul></section>').join('') +
     '<p class="src">Andmed: Maa- ja Ruumiameti tehingute andmebaas (seis ' + SEIS + ').</p>';
