@@ -429,9 +429,6 @@
       if(ag.photo){ av.style.backgroundImage = 'url("'+ag.photo+'")'; av.textContent = '' }
       else { av.style.backgroundImage = ''; av.textContent = ag.name.split(' ').map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase() }
     }
-    // pakkumine müügiplaani järgi: kiirele müüjale kodukülastus, uudishimulikule hinnang e-postile
-    var hot = /^(kohe|0-3 kuud)$/.test(pick('timing').v);
-    if(!offerTouched) $$('[data-group="offer"] button').forEach(function(b){ b.setAttribute('aria-pressed', (b.dataset.v==='kylastus') === hot ? 'true' : 'false') });
     offerUI();
     revealPrice();
     logEstimate();
@@ -486,20 +483,17 @@
     track('step', n);
   }
   var offerTouched = false;
-  function isVisit(){ var o = pick('offer'); return !o || o.v === 'kylastus' }
+  function isVisit(){ return false } // kodukülastuse valik eemaldatud 11.12 (omanik)
   function ctaText(){ return 'Saada mulle hinnang' }
   function offerUI(){
     var v = isVisit(), land = isLand();
     $('#resh').textContent = 'Kuhu saadame sinu hinnangu?';
-    $('#resp').textContent = v
-      ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab hinnangu sulle e-postile ja võtab sinuga ühendust, et leppida kokku tasuta ' + (land ? 'krundi ülevaatus' : 'kodukülastus') + '. Kohustusi see ei too.'
-      : 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal ja saadab hinnangu sulle e-postile. Kohustusi see ei too.';
+    $('#resp').textContent = 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab hinnangu sulle e-postile ja võtab sinuga ühendust. Kohustusi see ei too.';
     $('#l-phone').textContent = 'Telefon';
     $('#l-email').textContent = 'E-post';
     $('#either').hidden = true;
     if(step===4) $('#next').textContent = ctaText();
   }
-  $('[data-group="offer"]').addEventListener('click', function(){ offerTouched = true; fieldErr('phone', false); fieldErr('email', false); offerUI(); track('offer') });
   $('#back').addEventListener('click', function(){ show(step-1) });
   // mõõdame, kas inimene alustab kontaktivormi täitmist
   var fstart = false;
@@ -523,12 +517,12 @@
     var timing = pick('timing').v;
     var prio = timing==='kohe' ? 'KOHE MÜÜKI' : timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
     var lead = {
-      _subject: '[' + prio + '] ' + (isVisit() ? 'Kodukülastus + täpsem hinnang' : 'Täpsem hinnang e-postile') + ': ' + val('name') + ', ' + est.region,
+      _subject: '[' + prio + '] ' + 'Hinnangu päring' + ': ' + val('name') + ', ' + est.region,
       prioriteet: prio,
       nimi: val('name'), telefon: val('phone'), email: val('email'),
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
       pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
-      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: ' + (isVisit() ? 'TASUTA KODUKÜLASTUS + täpsem hinnang e-postile' : 'täpsem hinnang e-postile') + (val('notes') ? '. ' + val('notes') : ''),
+      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: täpsem hinnang e-postile + ühendust võtta' + (val('notes') ? '. ' + val('notes') : ''),
       hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €' + (est.conf ? ' (' + est.conf + ')' : ''),
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
@@ -546,9 +540,7 @@
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
-        $('#donetxt').textContent = isVisit()
-          ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab need sinu e-postile ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
-          : 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal ja saadab need sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
+        $('#donetxt').textContent = 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab need sinu e-postile ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })
