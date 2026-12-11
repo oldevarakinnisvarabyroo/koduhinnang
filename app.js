@@ -488,7 +488,7 @@
   function offerUI(){
     var v = isVisit(), land = isLand();
     $('#resh').textContent = 'Kuhu saadame sinu hinnangu?';
-    $('#resp').textContent = 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab hinnangu sulle e-postile ja võtab sinuga ühendust. Kohustusi see ei too.';
+    $('#resp').textContent = 'Maakler saadab täpsema hinnangu sinu e-postile 1 tööpäeva jooksul. Tasuta ja ilma kohustuseta.';
     $('#l-phone').textContent = 'Telefon';
     $('#l-email').textContent = 'E-post';
     $('#either').hidden = true;
