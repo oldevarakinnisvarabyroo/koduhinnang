@@ -492,13 +492,11 @@
     var v = isVisit(), land = isLand();
     $('#resh').textContent = 'Sinu hinnang on valmis';
     $('#resp').textContent = v
-      ? 'Hinnavahemikku näed kohe pärast saatmist. Lisaks tuleb maakler soovi korral kohale, vaatab ' + (land ? 'krundi' : 'kodu') + ' üle ja ütleb täpse müügihinna. Kohustusi see ei too.'
-      : 'Hinnavahemikku näed kohe pärast saatmist. Maakler saadab sulle e-postile ka viimased müügitehingud sinu piirkonnas. Ilma kohustuseta.';
-    $('#l-phone').textContent = v ? 'Telefon' : 'Telefon (valikuline)';
-    $('#l-email').textContent = v ? 'E-post (valikuline)' : 'E-post';
+      ? 'Hinnavahemik ilmub siia kohe, kui vajutad „Näita minu hinnangut“. Seejärel teeb maakler täpsemad arvutused sarnaste müükide põhjal, saadab need sulle e-postile ja helistab, et leppida kokku tasuta ' + (land ? 'krundi ülevaatus' : 'kodukülastus') + '. Kohustusi see ei too.'
+      : 'Hinnavahemik ilmub siia kohe, kui vajutad „Näita minu hinnangut“. Seejärel teeb maakler täpsemad arvutused sarnaste müükide põhjal ja saadab need sulle e-postile. Kohustusi see ei too.';
+    $('#l-phone').textContent = 'Telefon';
+    $('#l-email').textContent = 'E-post';
     $('#either').hidden = true;
-    var fp = $('#f-phone'), fe = $('#f-email');
-    if(v) fp.parentNode.insertBefore(fp, fe); else fe.parentNode.insertBefore(fe, fp);
     if(step===4) $('#next').textContent = ctaText();
   }
   $('[data-group="offer"]').addEventListener('click', function(){ offerTouched = true; fieldErr('phone', false); fieldErr('email', false); offerUI(); track('offer') });
@@ -517,20 +515,20 @@
     if(!val('name')){ fieldErr('name', true); bad.push('name') }
     var phOk = val('phone').replace(/\D/g,'').length >= 7, emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
     var visit = isVisit();
-    if((visit || val('phone')) && !phOk){ fieldErr('phone', true); bad.push('phone') }
-    if((!visit || val('email')) && !emOk){ fieldErr('email', true); bad.push('email') }
+    if(!phOk){ fieldErr('phone', true); bad.push('phone') }
+    if(!emOk){ fieldErr('email', true); bad.push('email') }
     if(!form.elements.consent.checked){ $('#f-consent').classList.add('bad'); bad.push('consent') }
     if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi nõusolek, et maakler saaks sinuga ühendust võtta.' : ''; form.elements[bad[0]].focus(); return }
     if(val('company')) return show(5); // spämmirobot
     var timing = pick('timing').v;
     var prio = timing==='kohe' ? 'KOHE MÜÜKI' : timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
     var lead = {
-      _subject: '[' + prio + '] ' + (isVisit() ? 'Kodukülastus' : 'Sarnased müügid e-postile') + ': ' + val('name') + ', ' + est.region,
+      _subject: '[' + prio + '] ' + (isVisit() ? 'Kodukülastus + täpsem hinnang' : 'Täpsem hinnang e-postile') + ': ' + val('name') + ', ' + est.region,
       prioriteet: prio,
       nimi: val('name'), telefon: val('phone'), email: val('email'),
       tyyp: pick('type').t, piirkond: est.region, aadress: val('address'),
       pind_m2: val('area'), tube: isLand() ? '' : st.rooms, korrus: isLand() ? '' : st.floor, ehitatud: isLand() ? '' : pick('era').v,
-      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: ' + (isVisit() ? 'TASUTA KODUKÜLASTUS' : 'sarnased müügid e-postile') + (val('notes') ? '. ' + val('notes') : ''),
+      seisukord: isLand() ? 'Detailplaneering: ' + pick('dp').t : pick('cond').t, muugiplaan: pick('timing').t, lisainfo: 'Soov: ' + (isVisit() ? 'TASUTA KODUKÜLASTUS + täpsem hinnang e-postile' : 'täpsem hinnang e-postile') + (val('notes') ? '. ' + val('notes') : ''),
       hinnang: fmt(est.low) + ' – ' + fmt(est.high) + ' €' + (est.conf ? ' (' + est.conf + ')' : ''),
       maakler: est.agent, ostjaid_piirkonnas: est.buyers,
       noustumus: 'jah ' + new Date().toISOString(),
@@ -549,8 +547,8 @@
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
         $('#donetxt').textContent = isVisit()
-          ? 'Maakler võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
-          : 'Maakler saadab sarnased müügid sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
+          ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab need sinu e-postile ja helistab ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
+          : 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal ja saadab need sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })

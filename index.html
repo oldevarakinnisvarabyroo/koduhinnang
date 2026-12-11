@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612111000">
-<script src="config.js?v=202612111000"></script>
+<link rel="stylesheet" href="style.css?v=202612111100">
+<script src="config.js?v=202612111100"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -123,20 +123,20 @@
 <h2 class="res-h" id="resh" tabindex="-1">Saa täpne hinnang tasuta</h2>
 <p class="res-sum" id="sum"></p>
 <p class="conf" id="conf" hidden><span class="conf-dot" aria-hidden="true"></span><span id="conftext"></span></p>
-<div class="lock" id="lock"><div class="lock-r"><small>Sinu kodu hinnavahemik</small><b aria-label="peidetud">●●● ●●● – ●●● ●●● €</b></div><p>Sisesta oma kontakt ja näed hinnavahemikku kohe siin ekraanil.</p></div>
+<div class="lock" id="lock"><div class="lock-r"><small>Sinu kodu hinnavahemik</small><b aria-label="peidetud">●●● ●●● – ●●● ●●● €</b></div><p>Sisesta oma kontakt ja hinnavahemik ilmub kohe siia. Täpsemad arvutused saadame sulle e-postile.</p></div>
 <div class="buyers" id="buyers" hidden><b id="bcount"></b><span id="btext"></span></div>
 <div class="agent" id="agent" hidden><div class="av" id="agav"></div><div><small>Sinu piirkonna maakler</small><b id="agname"></b><span id="agtitle"></span></div></div>
 <p class="res-p" id="resp">Võrdleme sinu kodu viimaste tehingutega samas piirkonnas ja ütleme, mis hinnaga seda müüa tasub.</p>
 <ul class="gets" aria-label="Mida saad">
-<li>Hinnavahemik kohe pärast saatmist</li>
-<li>Sarnased müügid sinu piirkonnast</li>
+<li>Hinnavahemik kohe ekraanil</li>
+<li>Täpsem hinnang koos sarnaste müükidega e-postile</li>
 <li>Hind, mis arvestab ka remonti, vaadet ja asukohta</li>
 <li>Tasuta ja ilma kohustuseta</li>
 </ul>
-<div class="f offer"><span class="l" id="l-offer">Mida soovid lisaks?</span>
+<div class="f offer"><span class="l" id="l-offer">Mida soovid?</span>
 <div class="chips" data-group="offer" role="group" aria-labelledby="l-offer">
-<button type="button" class="chip" data-v="kylastus" aria-pressed="true">Tasuta kodukülastus</button>
-<button type="button" class="chip" data-v="epost" aria-pressed="false">Sarnased müügid e-postile</button>
+<button type="button" class="chip" data-v="kylastus" aria-pressed="true">Täpsem hinnang + kodukülastus</button>
+<button type="button" class="chip" data-v="epost" aria-pressed="false">Ainult täpsem hinnang</button>
 </div></div>
 <p class="either" id="either">Piisab telefonist või e-postist.</p>
 <label class="f" id="f-name"><span class="l">Nimi</span><span class="in"><input name="name" autocomplete="name" aria-describedby="e-name"></span><span class="ferr" id="e-name" hidden>Sisesta oma nimi.</span></label>
@@ -215,7 +215,7 @@
 <section class="sec tint" id="kuidas"><div class="wrap">
 <h2>Kuidas see töötab</h2>
 <div class="how">
-<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Aadress, suurus ja seisukord. Vorm võtab paar minutit ja hinnavahemiku näed kohe pärast kontaktandmete sisestamist.</p></div>
+<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Aadress, suurus ja seisukord. Vorm võtab paar minutit ja hinnavahemiku näed kohe pärast kontaktandmete sisestamist. Täpsemad arvutused saadab maakler e-postile.</p></div>
 <div><p class="n">2</p><h3>Maakler võrdleb tehingutega</h3><p>Piirkonna maakler vaatab üle sarnased müügid ja võtab sinuga ühendust täpse hinnaga.</p></div>
 <div><p class="n">3</p><h3>Sina otsustad</h3><p>Hinnang ei kohusta sind millekski ja müügisurvet ei ole, ainult konkreetsed vastused sinu küsimustele. Sobib ka siis, kui sa veel müüki ei plaani.</p></div>
 </div>
@@ -226,7 +226,7 @@
 <div class="faq">
 <details><summary>Kes on Koduhinnang taga?</summary><p><span class="brandname">Koduhinnang</span> on kinnisvarabüroo <span class="company">OldeVara</span> tasuta hindamisteenus. Esialgse vahemiku arvutab kalkulaator, täpse hinnangu annab meie maakler.</p></details>
 <details><summary>Kust hinnangu andmed tulevad?</summary><p>Esialgne vahemik põhineb Maa-ameti avalikul tehingustatistikal sinu piirkonnas. Täpse hinnangu annab maakler sarnaste hiljutiste müükide põhjal.</p></details>
-<details><summary>Miks küsite enne hinda kontakti?</summary><p>Et maakler saaks hinnangut vajadusel täpsustada ja saata sulle sarnased müügid sinu piirkonnast. Hinnavahemikku näed kohe pärast saatmist. Kohustusi see ei too ja sinu andmeid ei anta kellelegi teisele.</p></details>
+<details><summary>Miks küsite enne hinda kontakti?</summary><p>Hinnavahemiku näed kohe ekraanil. Lisaks teeb maakler täpsemad arvutused sarnaste müükide põhjal ja saadab need sulle e-postile; telefoni küsime, et vajadusel andmeid täpsustada. Kohustusi see ei too ja sinu andmeid ei anta kellelegi teisele.</p></details>
 <details><summary>Kas see maksab midagi?</summary><p>Ei. Hinnang on tasuta ega kohusta sind maakleriteenust tellima.</p></details>
 <details><summary>Kui täpne see hinnang on?</summary><p>Kalkulaator kasutab Maa- ja Ruumiameti viimase 12 kuu päris tehinguid sinu külas, linnas või asumis ning arvestab pinda, ehitusaastat ja seisukorda. Tulemuse juures näed, mitu tehingut hinnangu taga on. Mida rohkem tehinguid, seda täpsem hinnang. Kalkulaator ei näe sinu kodu remonti, planeeringut, vaadet ega krundi eripärasid. Need võivad hinda muuta kümneid tuhandeid eurosid, seepärast annab täpse hinnangu maakler.</p></details>
 <details><summary>Miks online-hinnang on ainult vahemik?</summary><p>Kaks sama suurt korterit samas majas võivad erineda kümneid tuhandeid eurosid remondi, korruse ja vaate tõttu. Seda näeb ainult inimene, kes kodu oma silmaga vaatab.</p></details>
@@ -251,6 +251,6 @@
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612111000"></script>
+<script src="app.js?v=202612111100"></script>
 </body>
 </html>
