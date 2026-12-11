@@ -492,7 +492,7 @@
     var v = isVisit(), land = isLand();
     $('#resh').textContent = 'Kuhu saadame sinu hinnangu?';
     $('#resp').textContent = v
-      ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab hinnangu sulle e-postile ja helistab, et leppida kokku tasuta ' + (land ? 'krundi ülevaatus' : 'kodukülastus') + '. Kohustusi see ei too.'
+      ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab hinnangu sulle e-postile ja võtab sinuga ühendust, et leppida kokku tasuta ' + (land ? 'krundi ülevaatus' : 'kodukülastus') + '. Kohustusi see ei too.'
       : 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal ja saadab hinnangu sulle e-postile. Kohustusi see ei too.';
     $('#l-phone').textContent = 'Telefon';
     $('#l-email').textContent = 'E-post';
@@ -547,7 +547,7 @@
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
         $('#donetxt').textContent = isVisit()
-          ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab need sinu e-postile ja helistab ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
+          ? 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab need sinu e-postile ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + ', et kodukülastuse aeg kokku leppida.'
           : 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal ja saadab need sinu e-postile ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
