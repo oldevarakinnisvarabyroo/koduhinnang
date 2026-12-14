@@ -454,15 +454,7 @@
   function revealPrice(){
     var el = $('#price'), pp = $('#planprice');
     pp.classList.add('on');
-    // 14.12: esialgne (lai) vahemik jälle nähtav enne kontakti; täpsem (±8%) aitäh-lehel ja maaklerilt
-    var wl = est.wlow, wh = est.whigh, txt = fmt(wl) + ' – ' + fmt(wh) + ' €';
-    $('#wide').textContent = txt;
-    if(reduce) { el.textContent = txt; return }
-    var t0 = null, dur = 750;
-    function f(t){ if(!t0) t0 = t; var p = Math.min(1, (t-t0)/dur), e = 1 - Math.pow(1-p, 3);
-      el.textContent = fmt(Math.round(wl*e/1000)*1000) + ' – ' + fmt(Math.round(wh*e/1000)*1000) + ' €';
-      if(p < 1) requestAnimationFrame(f); else el.textContent = txt }
-    requestAnimationFrame(f);
+    el.textContent = 'on valmis'; // 14.12 pl: hinda enne nime+e-posti ei näidata; täpne vahemik (±8%) kohe pärast saatmist
   }
 
   function fieldErr(n, on){
@@ -492,12 +484,12 @@
   }
   var offerTouched = false;
   function isVisit(){ return false } // kodukülastuse valik eemaldatud 11.12 (omanik)
-  function ctaText(){ return 'Saada mulle täpsem hinnang' }
+  function ctaText(){ return 'Arvuta hind' }
   function offerUI(){
     var v = isVisit(), land = isLand();
-    $('#resh').textContent = 'Sinu kodu esialgne hind';
-    $('#resp').textContent = 'Täpsema hinnangu koos sarnaste müükidega saadab maakler sinu e-postile 1 tööpäeva jooksul. Tasuta ja ilma kohustuseta.';
-    $('#l-phone').textContent = 'Telefon';
+    $('#resh').textContent = 'Sinu hinnang on peaaegu valmis';
+    $('#resp').textContent = 'Sisesta nimi ja e-post ning näed oma kodu hinda kohe. Tasuta ja ilma kohustuseta.';
+    $('#l-phone').textContent = 'Telefon (valikuline)';
     $('#l-email').textContent = 'E-post';
     $('#either').hidden = true;
     if(step===4) $('#next').textContent = ctaText();
@@ -517,7 +509,7 @@
     if(!val('name')){ fieldErr('name', true); bad.push('name') }
     var phOk = val('phone').replace(/\D/g,'').length >= 7, emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
     var visit = isVisit();
-    if(!phOk){ fieldErr('phone', true); bad.push('phone') }
+    if(val('phone') && !phOk){ fieldErr('phone', true); bad.push('phone') }
     if(!emOk){ fieldErr('email', true); bad.push('email') }
     if(!form.elements.consent.checked){ $('#f-consent').classList.add('bad'); bad.push('consent') }
     if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi nõusolek, et maakler saaks sinuga ühendust võtta.' : ''; form.elements[bad[0]].focus(); return }
@@ -548,7 +540,7 @@
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
-        $('#donetxt').textContent = 'Maakler teeb täpsemad arvutused sarnaste müükide põhjal, saadab need sinu e-postile ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
+        $('#donetxt').textContent = 'Maakler saadab sulle ka täpsema hinnangu koos sarnaste müükidega ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })
