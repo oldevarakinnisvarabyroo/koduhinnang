@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202612111300">
-<script src="config.js?v=202612111300"></script>
+<link rel="stylesheet" href="style.css?v=202612141000">
+<script src="config.js?v=202612141000"></script>
 </head>
 <body class="has-mcta">
 <header><div class="wrap">
@@ -49,7 +49,7 @@
 <div class="plan" aria-hidden="true">
 <svg id="plansvg" viewBox="0 0 520 212" preserveAspectRatio="xMidYMid meet"></svg>
 <div class="plan-cap" id="plancap"></div>
-<div class="plan-price" id="planprice"><small>Sinu kodu hinnang</small><strong id="price">on valmis</strong></div>
+<div class="plan-price" id="planprice"><small>Esialgne hinnavahemik</small><strong id="price">–</strong></div>
 </div>
 
 <div class="body">
@@ -124,6 +124,7 @@
 <p class="res-sum" id="sum" hidden></p>
 <div class="buyers" id="buyers" hidden><b id="bcount"></b><span id="btext"></span></div>
 <div class="agent" id="agent" hidden><div class="av" id="agav"></div><div><small>Sinu piirkonna maakler</small><b id="agname"></b><span id="agtitle"></span></div></div>
+<p class="res-wide"><strong id="wide">–</strong></p>
 <p class="res-p" id="resp">Maakler saadab täpsema hinnangu sinu e-postile.</p>
 <p class="either" id="either">Piisab telefonist või e-postist.</p>
 <label class="f" id="f-name"><span class="l">Nimi</span><span class="in"><input name="name" autocomplete="name" aria-describedby="e-name"></span><span class="ferr" id="e-name" hidden>Sisesta oma nimi.</span></label>
@@ -139,7 +140,7 @@
 <div class="done-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
 <h2 id="thanks" tabindex="-1">Aitäh!</h2>
 <p id="donetxt" style="color:var(--muted);margin-bottom:14px"></p>
-<div class="done-price" id="doneprice" hidden><small>Seniks siin esialgne hinnavahemik</small><strong id="exact"></strong></div>
+<div class="done-price" id="doneprice" hidden><small>Täpsem kalkulaatori hinnang</small><strong id="exact"></strong></div>
 <p style="color:var(--muted)">Kui soovid kohe rääkida, helista <a class="tel" href="tel:+3726601818">+372 660 1818</a>.</p>
 </div>
 
@@ -203,7 +204,7 @@
 <section class="sec tint" id="kuidas"><div class="wrap">
 <h2>Kuidas see töötab</h2>
 <div class="how">
-<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Aadress, suurus ja seisukord. Vorm võtab paar minutit. Hinnangu saadab maakler sulle e-postile.</p></div>
+<div><p class="n">1</p><h3>Vastad neljale küsimusele</h3><p>Aadress, suurus ja seisukord. Vorm võtab paar minutit ja esialgset hinnavahemikku näed kohe. Täpsema hinnangu saadab maakler sulle e-postile.</p></div>
 <div><p class="n">2</p><h3>Maakler võrdleb tehingutega</h3><p>Piirkonna maakler vaatab üle sarnased müügid ja võtab sinuga ühendust täpse hinnaga.</p></div>
 <div><p class="n">3</p><h3>Sina otsustad</h3><p>Hinnang ei kohusta sind millekski ja müügisurvet ei ole, ainult konkreetsed vastused sinu küsimustele. Sobib ka siis, kui sa veel müüki ei plaani.</p></div>
 </div>
@@ -239,6 +240,6 @@
 <div id="cookie" role="dialog" aria-label="Küpsiste nõusolek">Kasutame küpsiseid, et mõõta reklaamide tulemust ja lehte paremaks teha. Vajalikud küpsised töötavad alati. <a href="privaatsus.html#kupsised">Loe lähemalt</a>
 <div class="row"><button type="button" id="cno">Ainult vajalikud</button><button type="button" id="cyes">Nõustun</button></div></div>
 
-<script src="app.js?v=202612111300"></script>
+<script src="app.js?v=202612141000"></script>
 </body>
 </html>

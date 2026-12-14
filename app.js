@@ -454,7 +454,15 @@
   function revealPrice(){
     var el = $('#price'), pp = $('#planprice');
     pp.classList.add('on');
-    el.textContent = 'on valmis'; // hinda enne kontakti ei näidata (11.12)
+    // 14.12: esialgne (lai) vahemik jälle nähtav enne kontakti; täpsem (±8%) aitäh-lehel ja maaklerilt
+    var wl = est.wlow, wh = est.whigh, txt = fmt(wl) + ' – ' + fmt(wh) + ' €';
+    $('#wide').textContent = txt;
+    if(reduce) { el.textContent = txt; return }
+    var t0 = null, dur = 750;
+    function f(t){ if(!t0) t0 = t; var p = Math.min(1, (t-t0)/dur), e = 1 - Math.pow(1-p, 3);
+      el.textContent = fmt(Math.round(wl*e/1000)*1000) + ' – ' + fmt(Math.round(wh*e/1000)*1000) + ' €';
+      if(p < 1) requestAnimationFrame(f); else el.textContent = txt }
+    requestAnimationFrame(f);
   }
 
   function fieldErr(n, on){
@@ -484,11 +492,11 @@
   }
   var offerTouched = false;
   function isVisit(){ return false } // kodukülastuse valik eemaldatud 11.12 (omanik)
-  function ctaText(){ return 'Saada mulle hinnang' }
+  function ctaText(){ return 'Saada mulle täpsem hinnang' }
   function offerUI(){
     var v = isVisit(), land = isLand();
-    $('#resh').textContent = 'Kuhu saadame sinu hinnangu?';
-    $('#resp').textContent = 'Maakler saadab täpsema hinnangu sinu e-postile 1 tööpäeva jooksul. Tasuta ja ilma kohustuseta.';
+    $('#resh').textContent = 'Sinu kodu esialgne hind';
+    $('#resp').textContent = 'Täpsema hinnangu koos sarnaste müükidega saadab maakler sinu e-postile 1 tööpäeva jooksul. Tasuta ja ilma kohustuseta.';
     $('#l-phone').textContent = 'Telefon';
     $('#l-email').textContent = 'E-post';
     $('#either').hidden = true;

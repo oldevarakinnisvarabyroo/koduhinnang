@@ -280,3 +280,6 @@ footer a{color:#E6EAF1}footer b{color:#fff}
 .done-price small{display:block;font-size:14px;color:var(--muted)}
 .done-price strong{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 4px}
 @media (max-width:420px){.lock{grid-template-columns:1fr}}
+
+.res-wide{margin:2px 0 10px}
+.res-wide strong{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,6vw,34px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 4px}
