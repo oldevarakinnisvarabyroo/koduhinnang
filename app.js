@@ -512,7 +512,7 @@
     if(val('phone') && !phOk){ fieldErr('phone', true); bad.push('phone') }
     if(!emOk){ fieldErr('email', true); bad.push('email') }
     if(!form.elements.consent.checked){ $('#f-consent').classList.add('bad'); bad.push('consent') }
-    if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi nõusolek, et maakler saaks sinuga ühendust võtta.' : ''; form.elements[bad[0]].focus(); return }
+    if(bad.length){ $('#err').textContent = bad.indexOf('consent')>=0 && bad.length===1 ? 'Märgi, et nõustud privaatsustingimustega.' : ''; form.elements[bad[0]].focus(); return }
     if(val('company')) return show(5); // spämmirobot
     var timing = pick('timing').v;
     var prio = timing==='kohe' ? 'KOHE MÜÜKI' : timing==='0-3 kuud' ? 'KUUM' : timing==='huvi' ? 'külm' : 'soe';
