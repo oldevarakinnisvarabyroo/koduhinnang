@@ -373,6 +373,11 @@
     } else {
       if(as && as[3]){ n = as[3][1]; where = as[0] }
     }
+    // 15.12: kui aadressi külal/asulal endal tehinguid pole, on hind valla/maakonna keskmine – see ei ole "hea täpsus"
+    var idx = type === 'krunt' ? 4 : type === 'korter' ? 2 : 3;
+    if(sel.dataset.asula && !(as && as[idx])){
+      return { lvl: 'lo', fallback: true, text: 'Ligikaudne: sinu külas/asulas oli tehinguid vähe, hinnang põhineb laiema piirkonna keskmisel' + (where ? ' (' + where + (n ? ', ' + n + ' tehingut' : '') + ')' : '') + '. Linnast kaugemal võib hind olla oluliselt erinev – täpsema hinna annab maakler.' };
+    }
     var lvl = n >= 50 ? 'hi' : n >= 15 ? 'mid' : 'lo';
     var lbl = lvl === 'hi' ? 'Hea täpsus' : lvl === 'mid' ? 'Keskmine täpsus' : 'Andmeid vähe';
     var text = n ? lbl + ': põhineb ' + n + ' tehingul (' + where + ', viimased 12 kuud).'
@@ -403,7 +408,8 @@
       raw = area() * local * ef * (eraIdx()===3 ? Math.min(1, pick('cond').f) : pick('cond').f);
     }
     var r = function(n){return Math.round(n/1000)*1000};
-    var sp = land ? 0.2 : 0.08;
+    var ci0 = confInfo(a, as, land ? 'krunt' : pick('type').v);
+    var sp = land ? (ci0.fallback ? 0.35 : 0.2) : (ci0.fallback ? 0.15 : 0.08); // ilma kohalike tehinguteta laiem vahemik
     var Bu = C.buyers || {}, nb = Bu[a.c] || Bu[a.p] || 0;
     var Ag = C.agents || {}, ag = Ag[a.c] || Ag[a.p] || Ag[a.mk] || Ag['default'] || {};
     var wsp = land ? 0.3 : 0.18, r5 = function(n){return Math.round(n/5000)*5000}; // avalik lai vahemik; täpne (sp) alles pärast kontakti
@@ -412,7 +418,7 @@
       ? 'Elamukrunt, ' + (val('address') || regName) + ', ' + val('area') + ' m², detailplaneering: ' + pick('dp').t.toLowerCase()
       : pick('type').t + ', ' + (val('address') || regName) + ', ' + val('area') + ' m², ' + st.rooms + ' tuba, ' + pick('cond').t.toLowerCase();
     // usaldusaste: mitu tehingut hinnangu taga on
-    var ci = confInfo(a, as, land ? 'krunt' : pick('type').v), cf = $('#conf');
+    var ci = ci0, cf = $('#conf');
     if(cf){
       cf.hidden = false;
       cf.className = 'conf ' + ci.lvl;
