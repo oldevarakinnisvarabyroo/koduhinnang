@@ -56,11 +56,11 @@ function doPost(e) {
     var keha = [
       'Prioriteet: ' + d.prioriteet,
       'Nimi: ' + d.nimi,
-      'Telefon: ' + d.telefon,
+      'Telefon: ' + (d.telefon || '- (ei jätnud, võta ühendust e-postiga)'),
       'E-post: ' + (d.email || '-'),
       '',
       d.tyyp + ', ' + d.piirkond + (d.aadress ? ', ' + d.aadress : ''),
-      d.pind_m2 + ' m², ' + d.tube + ' tuba, ' + d.korrus + '. korrus, ehitatud ' + d.ehitatud,
+      [d.pind_m2 + ' m²', d.tube ? d.tube + ' tuba' : '', d.korrus !== '' && d.korrus != null ? d.korrus + '. korrus' : '', d.ehitatud ? 'ehitatud ' + d.ehitatud : ''].filter(String).join(', '),
       'Seisukord: ' + d.seisukord,
       'Müügiplaan: ' + d.muugiplaan,
       'Lisainfo: ' + (d.lisainfo || '-'),
