@@ -501,6 +501,8 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    // 15.12: kui aadress on kirjutatud, aga nimekirjast valimata, võta esimene vaste (mobiilis kaob nimekiri sageli enne valimist)
+    if(step===1 && !sel.value && acRes.length && addr.value.trim().length >= 3) acPick(0);
     if(step===1 && !sel.value){ fieldErr('address', true); showRegion(true); addr.focus(); return }
     if(step===2 && !(isLand() ? (area() >= 100 && area() <= 200000) : (area() >= 10 && area() <= 2000))){ fieldErr('area', true); form.elements.area.focus(); return }
     if(step===3 && !pick('timing')){ fieldErr('timing', true); return }
