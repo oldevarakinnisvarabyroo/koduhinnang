@@ -376,13 +376,13 @@
     // 15.12: kui aadressi külal/asulal endal tehinguid pole, on hind valla/maakonna keskmine – see ei ole "hea täpsus"
     var idx = type === 'krunt' ? 4 : type === 'korter' ? 2 : 3;
     if(sel.dataset.asula && !(as && as[idx])){
-      return { lvl: 'lo', fallback: true, text: 'Ligikaudne: sinu külas/asulas oli tehinguid vähe, hinnang põhineb laiema piirkonna keskmisel' + (where ? ' (' + where + (n ? ', ' + n + ' tehingut' : '') + ')' : '') + '. Linnast kaugemal võib hind olla oluliselt erinev – täpsema hinna annab maakler.' };
+      return { lvl: 'lo', fallback: true, text: 'Ligikaudne: sinu külas/asulas oli tehinguid vähe, hinnang põhineb laiema piirkonna keskmisel' + (where ? ' (' + where + (n ? ', ' + n + ' tehingut' : '') + ')' : '') + '. Linnast kaugemal võib hind olla oluliselt erinev – täpsema hinna annab meie ekspert.' };
     }
     var lvl = n >= 50 ? 'hi' : n >= 15 ? 'mid' : 'lo';
     var lbl = lvl === 'hi' ? 'Hea täpsus' : lvl === 'mid' ? 'Keskmine täpsus' : 'Andmeid vähe';
     var text = n ? lbl + ': põhineb ' + n + ' tehingul (' + where + ', viimased 12 kuud).'
                  : 'Põhineb piirkonna ' + (type === 'krunt' ? 'kruntide' : 'eramute') + ' tehingutel (Maa-amet, viimased 12 kuud).';
-    if(lvl === 'lo') text += ' Siin on maakleri hinnang eriti oluline.';
+    if(lvl === 'lo') text += ' Siin on eksperdi hinnang eriti oluline.';
     return { lvl: n ? lvl : 'mid', text: text };
   }
   function eraIdx(){ var b = $('[data-group="era"] [aria-pressed="true"]'); return b ? $$('[data-group="era"] button').indexOf(b) : 1 }
@@ -548,7 +548,7 @@
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
-        $('#donetxt').textContent = 'Maakler täpsustab hinnangut ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
+        $('#donetxt').textContent = 'Meie kinnisvaraekspert täpsustab hinnangut ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })
