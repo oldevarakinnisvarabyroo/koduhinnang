@@ -548,7 +548,7 @@
       .then(function(){
         $('#thanks').textContent = 'Aitäh, ' + val('name').split(' ')[0] + '!';
         $('#exact').textContent = fmt(est.low) + ' – ' + fmt(est.high) + ' €'; $('#doneprice').hidden = false;
-        $('#donetxt').textContent = 'Maakler saadab sulle ka täpsema hinnangu koos sarnaste müükidega ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
+        $('#donetxt').textContent = 'Maakler täpsustab hinnangut ja võtab sinuga ühendust ' + (C.callbackPromise ? C.callbackPromise + ' jooksul' : 'peagi') + '.';
         show(5);
         track('lead');
       })
